@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the private local study hub into ../study/ (git-ignored, never published).
 
-Sources are read in place from the parent "AIML Lessons" folder. Nothing is copied
+Sources are read in place from the "AIML Lessons" folder. Nothing is copied
 except rendered HTML . Re-run after adding notes or notebooks:
 
     tools/.venv/bin/python tools/build_study.py [--force]
@@ -17,10 +17,13 @@ import nbformat
 from nbconvert import HTMLExporter
 
 REPO = Path(__file__).resolve().parent.parent
-ROOT = REPO.parent                      # "AIML Lessons"
+ROOT = REPO.parent
+if not (ROOT / "notes_md").is_dir() and (ROOT / "AIML Lessons" / "notes_md").is_dir():
+    ROOT = ROOT / "AIML Lessons"
 OUT = Path(os.environ["STUDY_OUT"]) if os.environ.get("STUDY_OUT") else REPO / "study"
 PUBLIC = bool(os.environ.get("STUDY_PUBLIC"))  # published build: notebooks are listed but not rendered or linked
 NOTES = ROOT / "notes_md"
+PLAIN = ROOT / "plain_language"
 AIML = ROOT / "AIML"
 FORCE = "--force" in sys.argv
 
@@ -91,7 +94,7 @@ GROUPS = [
         {"t": "LLM APIs and Tool Calling", "n": [("Notes", "C8_M2", "11-")], "f": ["15-Module Downloads"]},
         {"t": "LangChain and Frameworks", "n": [("Notes", "C8_M2", "21-")]},
         {"t": "Fine-Tuning: LoRA and QLoRA", "n": [("Notes", "C8_M3", "11-")], "f": ["Material - Model Adaptation, Fine-Tuning and Evaluation"]},
-        {"t": "Alignment: RLHF and DPO", "n": [("Notes", "C8_M3", "21-")], "f": ["QLoRA and DPO Notebooks"]},
+        {"t": "Alignment: RLHF and DPO", "n": [("Notes", "C8_M3", "33-")], "f": ["QLoRA and DPO Notebooks"]},
         {"t": "RAG Foundations", "n": [("Notes", "C8_M4", "11-")], "f": ["Module Downloads"]},
         {"t": "LlamaIndex and Advanced RAG", "n": [("LlamaIndex", "C8_M4", "31-"), ("Advanced RAG", "C8_M4", "41-")], "f": ["Starter and Dataset RAG Legal"]},
         {"t": "LLM Evaluation, Reliability and Observability", "n": [("Notes", "C8_M3", "41-"), ("Red-teaming", "C8_M1", "41-")]},
@@ -171,15 +174,19 @@ MD = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists",
                        extension_configs={"toc": {"toc_depth": "2-3", "permalink": False}})
 
 
-def render_md(src: Path, dst: Path, title: str):
-    if fresh(src, dst):
-        return
+def render_md(src: Path, dst: Path, title: str, related: tuple[str, str] | None = None):
+    related_link = (f'<p class="sh-related"><a href="{esc(related[0])}">{esc(related[1])}</a></p>' if related else "")
+    if fresh(src, dst) and dst.stat().st_mtime >= Path(__file__).stat().st_mtime:
+        current = dst.read_text(encoding="utf-8")
+        link_matches = related_link in current if related_link else 'class="sh-related"' not in current
+        if link_matches:
+            return
     MD.reset()
     body = MD.convert(src.read_text(encoding="utf-8"))
     toc = MD.toc
     depth = len(dst.relative_to(OUT).parts) - 1
     up = "../" * depth
-    html_ = page(title, f"""<div class="sh-note"><aside class="sh-toc"><a href="{up}index.html">&larr; Hub</a>{toc}</aside>
+    html_ = page(title, f"""<div class="sh-note"><aside class="sh-toc"><a href="{up}index.html">&larr; Hub</a>{related_link}{toc}</aside>
 <article class="sh-md">{body}</article></div>""", depth)
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(html_, encoding="utf-8")
@@ -251,13 +258,8 @@ def find_note(key):
     return m[0] if m else None
 
 
-def note_href(key, prefix, title, hub_dir: Path):
-    """Render the note (if needed) and return its href, deep-linked to the first heading id starting with prefix."""
-    note = find_note(key)
-    if not note:
-        return None
-    dst = OUT / "notes" / (note.stem + ".html")
-    render_md(note, dst, title)
+def note_href(dst: Path, prefix, hub_dir: Path):
+    """Link to the first heading whose ID starts with the given prefix."""
     href = rel(dst, hub_dir)
     if prefix:
         m = re.search(r'id="(%s[^"]*)"' % re.escape(prefix), dst.read_text(encoding="utf-8"))
@@ -272,10 +274,23 @@ def topic_block(t, hub_dir: Path):
         return (f'<article class="card sh-mod" data-s="{esc(title.lower())}"><h3 class="card-title">{esc(title)}</h3>'
                 '<p class="sh-none">Coming soon.</p></article>')
     links = []
+    plain = ""
     for label, key, prefix in t.get("n", []):
-        href = note_href(key, prefix, title, hub_dir)
-        if href:
-            links.append(f'<a class="btn btn-secondary" href="{href}">{esc(label)}</a>')
+        note = find_note(key)
+        if not note:
+            continue
+        dst = OUT / "notes" / note.with_suffix(".html").name
+        if key.startswith("ext:"):
+            render_md(note, dst, title)
+        elif (PLAIN / note.name).is_file():
+            if not plain:
+                guide = OUT / "plain" / dst.name
+                href = note_href(guide, prefix, hub_dir)
+                plain = f'<a class="btn btn-primary" href="{esc(href)}">Plain-language notes</a>'
+            if label == "Notes":
+                label = "Detailed notes"
+        href = note_href(dst, prefix, hub_dir)
+        links.append(f'<a class="btn btn-secondary" href="{esc(href)}">{esc(label)}</a>')
     mats, count = "", 0
     for fo in t.get("f", []):
         p = AIML / fo
@@ -292,7 +307,7 @@ def topic_block(t, hub_dir: Path):
     tag = f'<span class="tag tag-outline">{EXT_TAG}</span>' if t.get("x") else ""
     search = esc(f"{title} {mods_text(t)}".lower())
     return (f'<article class="card sh-mod" data-s="{search}">'
-            f'<h3 class="card-title">{esc(title)}</h3>{tag}<div class="sh-links">{"".join(links)}</div>{det}</article>')
+            f'<h3 class="card-title">{esc(title)}</h3>{tag}<div class="sh-links">{plain}{"".join(links)}</div>{det}</article>')
 
 
 def mods_text(t):
@@ -317,7 +332,15 @@ def build():
             quick.append(f'<a class="btn btn-primary" href="{rel(dst, hub_dir)}">{name}</a>')
     # every course note is rendered, since topic cards deep-link into them
     for n in sorted(NOTES.glob("*.md")):
-        render_md(n, OUT / "notes" / (n.stem + ".html"), titleize(re.sub(r"^C\d_(M\d_|Assignment_?\d*_?)?", "", n.stem)))
+        title = titleize(re.sub(r"^C\d_(M\d_|Assignment_?\d*_?)?", "", n.stem))
+        dst = OUT / "notes" / n.with_suffix(".html").name
+        source = PLAIN / n.name
+        related = None
+        if source.is_file():
+            guide = OUT / "plain" / dst.name
+            render_md(source, guide, f"{title} in plain language", (rel(dst, guide.parent), "Detailed notes"))
+            related = (rel(guide, dst.parent), "Plain-language notes")
+        render_md(n, dst, title, related)
 
     sections, navl = [], []
     for title, sid, topics in GROUPS:
