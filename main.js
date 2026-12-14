@@ -1,11 +1,6 @@
-const NAV = [['about','01','About'],['work','02','Work'],['experience','03','Experience'],['skills','04','Stack'],['opensource','05','Open source'],['education','06','Education'],['contact','07','Contact']];
+const NAV = [['about','01','About'],['product','02','Notchbee'],['work','03','Work'],['experience','04','Experience'],['skills','05','Stack'],['opensource','06','Open source'],['education','07','Education'],['contact','08','Contact']];
 
 const PROJECTS = [
-  { kicker:'Open source · Nov 2026', title:'Notchbee: coding agents in the MacBook notch', metric:'3', metricLabel:'releases in one week, launched on Product Hunt',
-    summary:'Free, MIT-licensed macOS app that runs Claude, Codex and Cursor sessions from the notch: start sessions, approve shell commands with one key, answer agent questions, and commit, push and merge PRs without switching apps.',
-    details:['Built on a rebranded open-source agent engine with all telemetry removed.','Shipped 3 releases in a week: attachments, notifications and per-provider usage limits.','Sparkle auto-updates; launched on Product Hunt.'],
-    stack:'Swift · SwiftUI · Sparkle · Claude · Codex · Cursor',
-    links:[['notchbee.vercel.app','https://notchbee.vercel.app'],['GitHub','https://github.com/HILAYTRIVEDI/notchbee'],['Product Hunt','https://www.producthunt.com/products/notchbee']] },
   { kicker:'rtCamp · 2026', title:'Razu: engineering knowledge base', metric:'83.2%', metricLabel:'recall@10 at launch, ~300 queries/day',
     summary:'Built most of Razu (48 merged PRs), rtCamp’s engineering knowledge base over 5,675 documents from a 16-year delivery history, used by 36 senior engineers.',
     details:['Hybrid BM25 and BGE dense search in Weaviate with size-adaptive chunking.','Retrieval and answer eval suites on a hard dataset, gated in CI and synced to Langfuse datasets.','Chat app with streaming API, citations, feedback, rate limiting, company-only Google sign-in and Playwright E2E.','MCP server launched as an org-wide pilot, usable from Claude as a custom connector.'],
