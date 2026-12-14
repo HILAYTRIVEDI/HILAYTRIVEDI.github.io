@@ -1,46 +1,62 @@
 const NAV = [['about','01','About'],['work','02','Work'],['experience','03','Experience'],['skills','04','Stack'],['opensource','05','Open source'],['education','06','Education'],['contact','07','Contact']];
 
 const PROJECTS = [
+  { kicker:'Open source · Nov 2026', title:'Notchbee: coding agents in the MacBook notch', metric:'3', metricLabel:'releases in one week, launched on Product Hunt',
+    summary:'Free, MIT-licensed macOS app that runs Claude, Codex and Cursor sessions from the notch: start sessions, approve shell commands with one key, answer agent questions, and commit, push and merge PRs without switching apps.',
+    details:['Built on a rebranded open-source agent engine with all telemetry removed.','Shipped 3 releases in a week: attachments, notifications and per-provider usage limits.','Sparkle auto-updates; launched on Product Hunt.'],
+    stack:'Swift · SwiftUI · Sparkle · Claude · Codex · Cursor',
+    links:[['notchbee.vercel.app','https://notchbee.vercel.app'],['GitHub','https://github.com/HILAYTRIVEDI/notchbee'],['Product Hunt','https://www.producthunt.com/products/notchbee']] },
+  { kicker:'rtCamp · 2026', title:'Razu: engineering knowledge base', metric:'83.2%', metricLabel:'recall@10 at launch, ~300 queries/day',
+    summary:'Built most of Razu (48 merged PRs), rtCamp’s engineering knowledge base over 5,675 documents from a 16-year delivery history, used by 36 senior engineers.',
+    details:['Hybrid BM25 and BGE dense search in Weaviate with size-adaptive chunking.','Retrieval and answer eval suites on a hard dataset, gated in CI and synced to Langfuse datasets.','Chat app with streaming API, citations, feedback, rate limiting, company-only Google sign-in and Playwright E2E.','MCP server launched as an org-wide pilot, usable from Claude as a custom connector.'],
+    stack:'Python · Weaviate · BM25 + BGE · MCP · Langfuse · Playwright' },
   { kicker:'rtCamp · 2026', title:'Persistent AI memory layer', metric:'32%', metricLabel:'less token usage per task, 80+ engineers',
-    summary:'Shipped as an internal Claude Code plugin giving coding agents shared memory, used by 80+ engineers.',
-    details:['Cut token usage per task by 32%, measured through LiteLLM per-project usage and Langfuse traces.','Three-tier scoping (org / project / personal), git-backed markdown as source of truth, human-approved promotion.','Deterministic non-LLM reranking, per-subagent model tiers. Codex adapter in progress.'],
+    summary:'Led the project and shipped a Claude Code plugin giving coding agents shared memory, used by 80+ engineers.',
+    details:['Cut token usage per task by 32% on the company’s internal ops metric, measured through LiteLLM and Langfuse.','Three-tier scoping (org / project / personal), git-backed markdown as source of truth, human-approved promotion.','Deterministic non-LLM reranking and per-subagent model tiers for cost.'],
     stack:'Claude Code plugins · LiteLLM · Langfuse · Git' },
-  { kicker:'rtCamp · 2026', title:'Company knowledge retrieval system', metric:'16 yrs', metricLabel:'of delivery history, queryable by role',
-    summary:'Built and run in production the internal knowledge retrieval system over rtCamp\u2019s 16-year delivery history. Self-hosted.',
-    details:['Ingestion and chunking pipeline.','Hybrid retrieval pairing a relational store (entity relationships) with a vector store (semantic similarity).','Hashed metadata-tagged content capsules, and answers scoped by role (sales, architecture, engineering).'],
-    stack:'Hybrid relational + vector retrieval · pgvector · Self-hosted' },
+  { kicker:'rtCamp · 2025–2026', title:'AMC Copilot: automated maintenance contracts', metric:'~100', metricLabel:'PRs, top contributor',
+    summary:'Led a WordPress plugin that automates rtCamp’s maintenance contracts: scheduled checks, CVE matching, Slack alerts, and engineer and client reports.',
+    details:['Safety built in from the start: read-only to client data and redaction.','One audited access gate and an egress allowlist.','Kill switch and circuit breaker.'],
+    stack:'WordPress · PHP · CVE feeds · Slack' },
   { kicker:'Project', title:'Tower of Agents: governed multi-agent platform', metric:'3', metricLabel:'layers: graph, governance, execution',
     summary:'Neo4j content graph with GraphRAG retrieval; LangGraph governance with agent registry, HITL gates, and audit trail; MCP execution layer exposing governed capabilities as an SDK.',
     details:['Neo4j content graph with GraphRAG retrieval.','LangGraph governance with agent registry, HITL gates, and audit trail.','MCP execution layer exposing governed capabilities as an SDK.'],
-    stack:'Neo4j · GraphRAG · LangGraph · MCP · Next.js', link:'towerofagents.vercel.app', href:'https://towerofagents.vercel.app' },
-  { kicker:'Project', title:'Advoksha: multi-agent legal research', metric:'4', metricLabel:'agents on shared Redis state',
-    summary:'Supervisor, Researcher, Linguistic, and Drafter agents on shared Redis state; research grounded in High Court and Supreme Court case law.',
-    details:['OCR, regional-language translation, schema-validated contract drafting.','Built from interviews with 15 to 20 practicing lawyers.','Chose a ~32M-parameter BGE model to stay self-hostable and far below ~$250/seat incumbent pricing. Deployed, now archived.'],
-    stack:'Next.js · FastAPI · LangGraph · Gemini 2.5 · BGE · Supabase · Redis · Docker', link:'GitHub', href:'https://github.com/HILAYTRIVEDI/advoksha' },
+    stack:'Neo4j · GraphRAG · LangGraph · MCP · Next.js', links:[['towerofagents.vercel.app','https://towerofagents.vercel.app']] },
+  { kicker:'Project', title:'Advoksha: multi-agent legal research', metric:'22', metricLabel:'practicing lawyers in the free pilot',
+    summary:'Supervisor, Researcher, Linguistic, and Drafter agents on shared Redis state; research grounded in Indian case law. Taken from lawyer interviews to a free pilot.',
+    details:['OCR, regional-language translation, schema-validated contract drafting.','Chose a ~33M-parameter BGE embedding model to stay self-hostable, far below ~$250/seat/month incumbent pricing.','Deployed, now archived.'],
+    stack:'Next.js · FastAPI · LangGraph · Gemini 2.5 · BGE · Supabase · Redis · Docker', links:[['GitHub','https://github.com/HILAYTRIVEDI/advoksha']] },
   { kicker:'Project', title:'LessonBuild: human-in-the-loop learning agent', metric:'PDF→', metricLabel:'approved lesson plan, MCQs and report',
     summary:'Turns a PDF into an approved lesson plan, objective-scoped MCQs, retryable feedback, and a personalized report.',
     details:['Postgres checkpointer makes every interrupt durable.','Answer-leak guardrail enforced structurally and verified with an adversarial test.'],
-    stack:'TypeScript · LangGraph.js · CopilotKit · Next.js · PostgreSQL · Docker' }
+    stack:'TypeScript · LangGraph.js · CopilotKit · Next.js · PostgreSQL · Docker', links:[['GitHub','https://github.com/HILAYTRIVEDI/LessonBuild']] }
 ];
 
 const EXPERIENCE = [
   { period:'Aug 2026 to Present', org:'rtCamp (WordPress VIP Gold Agency)', place:'Remote', role:'Technical AI Lead', bullets:[
-    'Lead rtCamp\u2019s internal AI initiative, reporting directly to the CTO; technical lead of one of two AI initiative teams. Own planning, proposals, architecture documentation, POC delivery with the team, and stakeholder presentations for org-wide adoption, with client-facing rollout planned after the POC.',
-    'Architected the centralized company AI system: a knowledge retrieval layer as the foundation, a persistent memory layer on top, and a single queryable interface for the whole organization.',
-    'Evaluated models and agent workflows against deterministic metrics, retiring 5 workflows that did not justify their cost.',
+    'Technical lead of one of rtCamp’s two AI initiative teams, reporting directly to the CTO. Own planning, proposals, architecture documentation, POC delivery with the team, and leadership presentations for org-wide adoption.',
+    'Architected the centralized company AI system: Razu as the knowledge retrieval foundation, a persistent memory layer on top, and an MCP server as a single queryable interface for the whole organization.',
+    'Evaluated models and agent workflows on deterministic cost and quality metrics, traced in Langfuse and LiteLLM; consolidated 5 workflows making ~12 separate model calls into a single agent tool.',
+    'Built an AI code security skill that runs OWASP 2025 checks on AI-written and PR code, catching 129+ issues across 23 repos.',
     'Authored the company AI development framework: tooling inventory, governance standards, and agent workflow guidelines.'] },
   { period:'Apr 2025 to Present', org:'rtCamp (WordPress VIP Gold Agency)', place:'Remote', role:'Senior Software Engineer', bullets:[
+    'Built most of Razu, rtCamp’s engineering knowledge base (48 merged PRs): hybrid BM25 + BGE search in Weaviate over 5,675 documents, 83.2% recall@10 at launch, used by 36 senior engineers at ~300 queries/day.',
+    'Led AMC Copilot (~100 PRs, top contributor), a WordPress plugin that automates maintenance contracts with scheduled checks, CVE matching, Slack alerts and reports, behind a read-only, audited, kill-switched safety design.',
+    'Built AI image, video, and audio generation features for rtCamp’s Digital Asset Management product.',
     'Lead front-end development for one of the largest prop trading firms in the USA, leading the end-to-end revamp of its marketing site.',
-    'Senior Developer for Canada\u2019s largest media house.',
+    'Senior Developer for Canada’s largest media house.',
     'Pre-sales and growth engineering: own discovery, solution scoping, pricing, and proposals for enterprise leads; onboarded 4 high-ticket clients in one month.',
     'Interview engineering candidates and mentor engineers through internal AI learning initiatives.'] },
+  { period:'Nov 2024 to May 2025', org:'Tesseract Technolabs (part-time, employer-approved)', place:'Ahmedabad', role:'Data Science Intern', bullets:[
+    'Built an end-to-end AI agent hiring pipeline, from MCQ screening and a video interview to the final shortlist.',
+    'Built an AI coding-interview stage that scores candidate code on unit-test pass rate and reviews it for engineering best practices.'] },
   { period:'Jan 2023 to Apr 2025', org:'rtCamp (WordPress VIP Gold Agency)', place:'Remote', role:'Web Engineer', bullets:[
     'Led 8 engineers to ship 200+ landing pages in 6 weeks on a reusable PHP/ACF component system: 32% client sales increase, 200% daily visitor growth.',
-    'Built the Gutenberg block system for Canada\u2019s largest media publisher: 90+ mobile / 99 desktop Lighthouse on a multisite network serving millions of readers.',
+    'Built the Gutenberg block system for Canada’s largest media publisher: 90+ mobile / 99 desktop Lighthouse on a multisite network serving millions of readers.',
     'Led the revamp and redesign of a multisite network, increasing daily visits by 23%.',
     'Architected headless multisite networks (GraphQL + Next.js), replicating Gutenberg blocks in Next.js; built a QuickBooks integration from WordPress.'] },
   { period:'Dec 2020 to Jan 2023', org:'Multidots Solutions', place:'Ahmedabad', role:'Full Stack Developer', bullets:[
-    'Led the full backend migration of a legacy .NET platform to WordPress VIP (custom plugins, WooCommerce, REST APIs), delivering a 34% post-launch sales increase.',
+    'Contributed to the backend migration of a legacy .NET platform to WordPress VIP (custom plugins, WooCommerce, REST APIs), delivering a 34% post-launch sales increase.',
     'Built an in-house server-side rendered Gutenberg block library (PHP + React) reused across projects, accelerating team delivery.',
     'Modernized legacy PHP codebases and consulted directly with clients on architecture, timelines, and budget.'] },
   { period:'Sep 2020 to Oct 2020', org:'Llychee Inc. (Hong Kong)', place:'Remote', role:'Machine Learning Intern', bullets:[
@@ -48,12 +64,12 @@ const EXPERIENCE = [
 ];
 
 const SKILLS = [
-  ['AI / ML','LLM integration (Claude, Gemini, OpenAI), multi-agent orchestration (LangGraph, LangGraph.js), human-in-the-loop interrupts, RAG and GraphRAG, hybrid relational + vector retrieval, pgvector, Neo4j, BGE / bge-m3 embeddings, structured output, prompt-injection defense, eval design, MCP servers and clients, llama.cpp'],
-  ['LLM observability','Langfuse, LiteLLM, OpenTelemetry, cost and usage tracking, eval pipelines'],
+  ['AI / ML','LLM integration (Claude, Gemini, OpenAI), multi-agent orchestration (LangGraph, LangGraph.js), human-in-the-loop interrupts, RAG and GraphRAG, hybrid retrieval (BM25 + dense), Weaviate, pgvector, Neo4j, BGE / bge-m3 embeddings, structured output, prompt-injection defense, eval design, MCP servers and clients, llama.cpp'],
+  ['LLM observability and evals','Langfuse, LiteLLM, OpenTelemetry, recall@k, retrieval and answer eval suites gated in CI, cost and usage tracking'],
   ['Agentic development','Claude Code skills, hooks and plugins, CLAUDE.md / AGENTS.md instruction layers, spec-driven planning with approval gates, model-tier cost optimization, deterministic (non-LLM) metrics, Codex, Copilot'],
-  ['Languages','Python, TypeScript, PHP 8+, JavaScript, SQL'],
+  ['Languages','Python, TypeScript, Swift, PHP 8+, JavaScript, SQL'],
   ['Backend / infra','FastAPI, NestJS, PostgreSQL (RLS, JSONB), Neo4j, MySQL, Redis, REST, GraphQL, WebSockets, Docker, GitHub Actions, Vercel, Supabase'],
-  ['Frontend','React, Next.js App Router, CopilotKit, Tailwind CSS, D3.js, Three.js'],
+  ['Frontend and apps','React, Next.js App Router, CopilotKit, Tailwind CSS, Playwright, SwiftUI, D3.js, Three.js'],
   ['WordPress VIP','Custom plugin architecture, multisite, headless (WPGraphQL + Next.js), Gutenberg / FSE, SSR blocks, ACF Pro, WooCommerce']
 ];
 
@@ -65,14 +81,14 @@ const EDUCATION = [
 const GRAPH = {
   hub: ['Hilay Trivedi', 'Technical AI Lead · Senior Software Engineer'],
   clusters: [
-    ['AI systems', 'RAG, GraphRAG, multi-agent orchestration', [['Knowledge retrieval', '16-year delivery history, in production', 1], ['Tower of Agents', 'Governed multi-agent platform', 1], ['Advoksha', 'Multi-agent legal research', 1], ['LessonBuild', 'Human-in-the-loop learning agent', 1], ['LangGraph', 'Multi-agent orchestration', 0], ['GraphRAG', 'Neo4j content graph retrieval', 0]]],
-    ['Agentic dev', 'Claude Code skills, hooks and plugins', [['AI memory layer', '80+ engineers · 32% less tokens per task', 1], ['Claude Code', 'Skills, hooks and plugins', 0], ['MCP', 'Servers and clients', 0], ['Langfuse + LiteLLM', 'LLM observability', 0]]],
-    ['Security', 'Security tooling for AI-written code', [['Security gate', '129+ issues across 23 repositories', 1], ['Semgrep', 'Custom rule pack', 0], ['OWASP Top 10', 'WordPress VIP standards', 0]]],
+    ['AI systems', 'RAG, GraphRAG, multi-agent orchestration', [['Razu', '83.2% recall@10 · 5,675 docs', 1], ['Tower of Agents', 'Governed multi-agent platform', 1], ['Advoksha', 'Multi-agent legal research', 1], ['LessonBuild', 'Human-in-the-loop learning agent', 1], ['LangGraph', 'Multi-agent orchestration', 0], ['GraphRAG', 'Neo4j content graph retrieval', 0]]],
+    ['Agentic dev', 'Claude Code skills, hooks and plugins', [['AI memory layer', '80+ engineers · 32% less tokens per task', 1], ['Notchbee', 'Coding agents in the MacBook notch', 1], ['AMC Copilot', 'Automated maintenance contracts', 1], ['Claude Code', 'Skills, hooks and plugins', 0], ['MCP', 'Servers and clients', 0], ['Langfuse + LiteLLM', 'LLM observability', 0]]],
+    ['Security', 'Security tooling for AI-written code', [['Security skill', 'OWASP 2025 · 129+ issues across 23 repos', 1], ['Semgrep', 'Custom rule pack', 0], ['OWASP Top 10', 'WordPress VIP standards', 0]]],
     ['WordPress', 'Core contributor, releases 5.9 through 7.1', [['WordPress Core', '18+ patches accepted in Core SVN', 1], ['Gutenberg blocks', '90+ mobile / 99 desktop Lighthouse', 1], ['200+ landing pages', 'Shipped in 6 weeks, 32% client sales increase', 1], ['Revision Buster', 'Plugin author (WP-CLI + admin UI)', 0]]],
     ['Backend / infra', 'Python, TypeScript, PHP 8+, SQL', [['FastAPI', 'Backend', 0], ['PostgreSQL', 'RLS, JSONB, pgvector', 0], ['Neo4j', 'Graph database', 0], ['Redis + Docker', 'State and deployment', 0]]],
     ['Frontend', 'React, Next.js App Router', [['Next.js', 'App Router, headless WordPress', 0], ['React', 'Frontend', 0], ['Three.js', 'Renders this graph', 0]]]
   ],
-  links: [['Tower of Agents', 'Neo4j'], ['Tower of Agents', 'MCP'], ['Tower of Agents', 'LangGraph'], ['Advoksha', 'FastAPI'], ['Advoksha', 'LangGraph'], ['LessonBuild', 'PostgreSQL'], ['LessonBuild', 'LangGraph'], ['Knowledge retrieval', 'PostgreSQL'], ['GraphRAG', 'Neo4j'], ['AI memory layer', 'Langfuse + LiteLLM'], ['AI memory layer', 'Claude Code'], ['Security gate', 'OWASP Top 10'], ['Security gate', 'Semgrep'], ['Gutenberg blocks', 'Next.js'], ['Gutenberg blocks', 'React']]
+  links: [['Tower of Agents', 'Neo4j'], ['Tower of Agents', 'MCP'], ['Tower of Agents', 'LangGraph'], ['Advoksha', 'FastAPI'], ['Advoksha', 'LangGraph'], ['LessonBuild', 'PostgreSQL'], ['LessonBuild', 'LangGraph'], ['Razu', 'MCP'], ['GraphRAG', 'Neo4j'], ['AI memory layer', 'Langfuse + LiteLLM'], ['AI memory layer', 'Claude Code'], ['Security skill', 'OWASP Top 10'], ['Security skill', 'Semgrep'], ['Notchbee', 'Claude Code'], ['AMC Copilot', 'WordPress Core'], ['Gutenberg blocks', 'Next.js'], ['Gutenberg blocks', 'React']]
 };
 
 // ---------- state ----------
@@ -127,7 +143,7 @@ function projectCard(p, i) {
     <div style="font-size:12px;line-height:1.5;letter-spacing:0.02em;text-transform:uppercase;font-weight:600">${esc(p.stack)}</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn btn-secondary" data-toggle="${i}" aria-expanded="${open}" style="min-width:140px;justify-content:flex-start;font-family:inherit">${open ? 'Close  −' : 'Details  +'}</button>
-      ${p.link ? `<a class="btn btn-ghost" href="${esc(p.href)}" target="_blank" rel="noopener" style="justify-content:flex-start">${esc(p.link)} ↗</a>` : ''}
+      ${(p.links || []).map(([label, href]) => `<a class="btn btn-ghost" href="${esc(href)}" target="_blank" rel="noopener" style="justify-content:flex-start">${esc(label)} ↗</a>`).join('')}
     </div>
   </div>
 </article>`;
