@@ -1,14 +1,22 @@
-const NAV = [['about','01','About'],['product','02','Notchbee'],['work','03','Work'],['experience','04','Experience'],['skills','05','Stack'],['opensource','06','Open source'],['education','07','Education'],['contact','08','Contact']];
+const NAV = [['about','01','About'],['product','02','Notchbee'],['work','03','Work'],['experience','04','Experience'],['skills','05','Stack'],['opensource','06','Open source'],['teaching','07','Teaching'],['education','08','Education'],['contact','09','Contact']];
 
 const PROJECTS = [
   { kicker:'rtCamp · 2026', title:'Razu: engineering knowledge base', metric:'83.2%', metricLabel:'recall@10 at launch, ~300 queries/day',
     summary:'Built most of Razu (48 merged PRs), rtCamp’s engineering knowledge base over 5,675 documents from a 16-year delivery history, used by 36 senior engineers.',
     details:['Hybrid BM25 and BGE dense search in Weaviate with size-adaptive chunking.','Retrieval and answer eval suites on a hard dataset, gated in CI and synced to Langfuse datasets.','Chat app with streaming API, citations, feedback, rate limiting, company-only Google sign-in and Playwright E2E.','MCP server launched as an org-wide pilot, usable from Claude as a custom connector.'],
     stack:'Python · Weaviate · BM25 + BGE · MCP · Langfuse · Playwright' },
+  { kicker:'rtCamp · In development', title:'AbilityHub: control panel for AI agents', metric:'4', metricLabel:'permission tiers, with every ability off by default',
+    summary:'Built a WordPress plugin that lets a site owner decide what AI agents may do, approve risky actions, and see every run in one log.',
+    details:['Read, draft, publish and destructive tiers. Each write tier needs its own grant.','One execution path for every run: policy check, permission check, capability sandbox, then an audit log row.','Outside agents connect through MCP over OAuth 2.1, and actions can be held for human approval.','Kill switch, a fixed blocked list, and a reviewed registry of skill packs with checksum checks.'],
+    stack:'WordPress · PHP · React · Abilities API · MCP · OAuth 2.1', links:[['Skill pack registry','https://github.com/HILAYTRIVEDI/ability-hub-registry']] },
   { kicker:'rtCamp · 2026', title:'Persistent AI memory layer', metric:'32%', metricLabel:'less token usage per task, 80+ engineers',
     summary:'Led the project and shipped a Claude Code plugin giving coding agents shared memory, used by 80+ engineers.',
     details:['Cut token usage per task by 32% on the company’s internal ops metric, measured through LiteLLM and Langfuse.','Three-tier scoping (org / project / personal), git-backed markdown as source of truth, human-approved promotion.','Deterministic non-LLM reranking and per-subagent model tiers for cost.'],
     stack:'Claude Code plugins · LiteLLM · Langfuse · Git' },
+  { kicker:'rtCamp · In team review', title:'WordPress backend pipeline: issue to reviewed PR', metric:'7', metricLabel:'Claude Code skills and 5 agent roles',
+    summary:'Built a gated pipeline that takes a WordPress plugin backend issue through planning, lead approval, build, verification and independent review to a PR.',
+    details:['Separate planner, builder, reviewer, fixer and check agents, so no agent reviews its own work.','Runtime checks for REST roles, admin, CLI, cron, activation and upgrades, plus a backward-compatibility gate.','A git guard blocks agents from merging or approving. Only leads can.','Can split one epic into child issues and build them in dependency order on a schedule.'],
+    stack:'Claude Code skills and hooks · Python · WordPress · GitHub' },
   { kicker:'rtCamp · 2025–2026', title:'AMC Copilot: automated maintenance contracts', metric:'~100', metricLabel:'PRs, top contributor',
     summary:'Led a WordPress plugin that automates rtCamp’s maintenance contracts: scheduled checks, CVE matching, Slack alerts, and engineer and client reports.',
     details:['Safety built in from the start: read-only to client data and redaction.','One audited access gate and an egress allowlist.','Kill switch and circuit breaker.'],
@@ -32,21 +40,24 @@ const EXPERIENCE = [
     'Technical lead of one of rtCamp’s two AI initiative teams, reporting directly to the CTO. Own planning, proposals, architecture documentation, POC delivery with the team, and leadership presentations for org-wide adoption.',
     'Architected the centralized company AI system: Razu as the knowledge retrieval foundation, a persistent memory layer on top, and an MCP server as a single queryable interface for the whole organization.',
     'Evaluated models and agent workflows on deterministic cost and quality metrics, traced in Langfuse and LiteLLM; consolidated 5 workflows making ~12 separate model calls into a single agent tool.',
+    'Built AbilityHub (v1, in development), a WordPress control panel for AI agents with permission tiers, human approvals, audit log, kill switch and MCP access over OAuth 2.1.',
+    'Built a WordPress backend pipeline of 7 Claude Code skills and 5 agent roles that takes an issue from plan to reviewed PR, with lead-only merges (in team review).',
     'Built an AI code security skill that runs OWASP 2025 checks on AI-written and PR code, catching 129+ issues across 23 repos.',
     'Authored the company AI development framework: tooling inventory, governance standards, and agent workflow guidelines.'] },
   { period:'Apr 2025 to Present', org:'rtCamp (WordPress VIP Gold Agency)', place:'Remote', role:'Senior Software Engineer', bullets:[
     'Built most of Razu, rtCamp’s engineering knowledge base (48 merged PRs): hybrid BM25 + BGE search in Weaviate over 5,675 documents, 83.2% recall@10 at launch, used by 36 senior engineers at ~300 queries/day.',
     'Led AMC Copilot (~100 PRs, top contributor), a WordPress plugin that automates maintenance contracts with scheduled checks, CVE matching, Slack alerts and reports, behind a read-only, audited, kill-switched safety design.',
     'Built AI image, video, and audio generation features for rtCamp’s Digital Asset Management product.',
-    'Lead front-end development for one of the largest prop trading firms in the USA, leading the end-to-end revamp of its marketing site.',
+    'Tech lead for a 12-engineer team on a US prop trading firm’s platform serving 30K to 50K daily users: architecture, sprint planning, code review, incident response and the full platform migration.',
     'Senior Developer for Canada’s largest media house.',
-    'Pre-sales and growth engineering: own discovery, solution scoping, pricing, and proposals for enterprise leads; onboarded 4 high-ticket clients in one month.',
+    'Pre-sales and growth engineering: own discovery, solution scoping, pricing, and proposals for enterprise leads; onboarded 4 high-ticket clients in one month and won back a multi-year, multi-million-dollar engagement.',
     'Interview engineering candidates and mentor engineers through internal AI learning initiatives.'] },
   { period:'Nov 2024 to May 2025', org:'Tesseract Technolabs (part-time, employer-approved)', place:'Ahmedabad', role:'Data Science Intern', bullets:[
     'Built an end-to-end AI agent hiring pipeline, from MCQ screening and a video interview to the final shortlist.',
     'Built an AI coding-interview stage that scores candidate code on unit-test pass rate and reviews it for engineering best practices.'] },
-  { period:'Jan 2023 to Apr 2025', org:'rtCamp (WordPress VIP Gold Agency)', place:'Remote', role:'Web Engineer', bullets:[
-    'Led 8 engineers to ship 200+ landing pages in 6 weeks on a reusable PHP/ACF component system: 32% client sales increase, 200% daily visitor growth.',
+  { period:'Jan 2023 to Apr 2025', org:'rtCamp (WordPress VIP Gold Agency)', place:'Remote', role:'Web Engineer, then Team Lead', bullets:[
+    'Led a 14-person cross-company team (8 rtCamp engineers plus 6 client engineers I trained) to ship 200+ landing pages in 6 weeks on a reusable PHP/ACF component system. The client reported a 32% sales increase and 200% daily visitor growth.',
+    'Designed a 3-day onboarding program and mentored a junior engineer to senior in 6 months.',
     'Built the Gutenberg block system for Canada’s largest media publisher: 90+ mobile / 99 desktop Lighthouse on a multisite network serving millions of readers.',
     'Led the revamp and redesign of a multisite network, increasing daily visits by 23%.',
     'Architected headless multisite networks (GraphQL + Next.js), replicating Gutenberg blocks in Next.js; built a QuickBooks integration from WordPress.'] },
@@ -61,7 +72,7 @@ const EXPERIENCE = [
 const SKILLS = [
   ['AI / ML','LLM integration (Claude, Gemini, OpenAI), multi-agent orchestration (LangGraph, LangGraph.js), human-in-the-loop interrupts, RAG and GraphRAG, hybrid retrieval (BM25 + dense), Weaviate, pgvector, Neo4j, BGE / bge-m3 embeddings, structured output, prompt-injection defense, eval design, MCP servers and clients, llama.cpp'],
   ['LLM observability and evals','Langfuse, LiteLLM, OpenTelemetry, recall@k, retrieval and answer eval suites gated in CI, cost and usage tracking'],
-  ['Agentic development','Claude Code skills, hooks and plugins, CLAUDE.md / AGENTS.md instruction layers, spec-driven planning with approval gates, model-tier cost optimization, deterministic (non-LLM) metrics, Codex, Copilot'],
+  ['Agentic development','Claude Code skills, hooks and plugins, CLAUDE.md / AGENTS.md instruction layers, agent permissions and approval flows, audit logging, spec-driven planning with approval gates, model-tier cost optimization, deterministic (non-LLM) metrics, Codex, Copilot'],
   ['Languages','Python, TypeScript, Swift, PHP 8+, JavaScript, SQL'],
   ['Backend / infra','FastAPI, NestJS, PostgreSQL (RLS, JSONB), Neo4j, MySQL, Redis, REST, GraphQL, WebSockets, Docker, GitHub Actions, Vercel, Supabase'],
   ['Frontend and apps','React, Next.js App Router, CopilotKit, Tailwind CSS, Playwright, SwiftUI, D3.js, Three.js'],
@@ -77,13 +88,13 @@ const GRAPH = {
   hub: ['Hilay Trivedi', 'Technical AI Lead · Senior Software Engineer'],
   clusters: [
     ['AI systems', 'RAG, GraphRAG, multi-agent orchestration', [['Razu', '83.2% recall@10 · 5,675 docs', 1], ['Tower of Agents', 'Governed multi-agent platform', 1], ['Advoksha', 'Multi-agent legal research', 1], ['LessonBuild', 'Human-in-the-loop learning agent', 1], ['LangGraph', 'Multi-agent orchestration', 0], ['GraphRAG', 'Neo4j content graph retrieval', 0]]],
-    ['Agentic dev', 'Claude Code skills, hooks and plugins', [['AI memory layer', '80+ engineers · 32% less tokens per task', 1], ['Notchbee', 'Coding agents in the MacBook notch', 1], ['AMC Copilot', 'Automated maintenance contracts', 1], ['Claude Code', 'Skills, hooks and plugins', 0], ['MCP', 'Servers and clients', 0], ['Langfuse + LiteLLM', 'LLM observability', 0]]],
+    ['Agentic dev', 'Claude Code skills, hooks and plugins', [['AI memory layer', '80+ engineers · 32% less tokens per task', 1], ['Notchbee', 'Coding agents in the MacBook notch', 1], ['AMC Copilot', 'Automated maintenance contracts', 1], ['Backend pipeline', 'Issue to reviewed PR · 7 skills, 5 agent roles', 1], ['Claude Code', 'Skills, hooks and plugins', 0], ['MCP', 'Servers and clients', 0], ['Langfuse + LiteLLM', 'LLM observability', 0]]],
     ['Security', 'Security tooling for AI-written code', [['Security skill', 'OWASP 2025 · 129+ issues across 23 repos', 1], ['Semgrep', 'Custom rule pack', 0], ['OWASP Top 10', 'WordPress VIP standards', 0]]],
-    ['WordPress', 'Core contributor, releases 5.9 through 7.1', [['WordPress Core', '18+ patches accepted in Core SVN', 1], ['Gutenberg blocks', '90+ mobile / 99 desktop Lighthouse', 1], ['200+ landing pages', 'Shipped in 6 weeks, 32% client sales increase', 1], ['Revision Buster', 'Plugin author (WP-CLI + admin UI)', 0]]],
+    ['WordPress', 'Core contributor, credited on 8 releases', [['WordPress Core', 'Credited on 9 Core commits', 1], ['AbilityHub', 'Control panel for AI agents', 1], ['Gutenberg blocks', '90+ mobile / 99 desktop Lighthouse', 1], ['200+ landing pages', 'Shipped in 6 weeks, 32% client sales increase', 1], ['Revision Buster', 'Plugin author (WP-CLI + admin UI)', 0]]],
     ['Backend / infra', 'Python, TypeScript, PHP 8+, SQL', [['FastAPI', 'Backend', 0], ['PostgreSQL', 'RLS, JSONB, pgvector', 0], ['Neo4j', 'Graph database', 0], ['Redis + Docker', 'State and deployment', 0]]],
     ['Frontend', 'React, Next.js App Router', [['Next.js', 'App Router, headless WordPress', 0], ['React', 'Frontend', 0], ['Three.js', 'Renders this graph', 0]]]
   ],
-  links: [['Tower of Agents', 'Neo4j'], ['Tower of Agents', 'MCP'], ['Tower of Agents', 'LangGraph'], ['Advoksha', 'FastAPI'], ['Advoksha', 'LangGraph'], ['LessonBuild', 'PostgreSQL'], ['LessonBuild', 'LangGraph'], ['Razu', 'MCP'], ['GraphRAG', 'Neo4j'], ['AI memory layer', 'Langfuse + LiteLLM'], ['AI memory layer', 'Claude Code'], ['Security skill', 'OWASP Top 10'], ['Security skill', 'Semgrep'], ['Notchbee', 'Claude Code'], ['AMC Copilot', 'WordPress Core'], ['Gutenberg blocks', 'Next.js'], ['Gutenberg blocks', 'React']]
+  links: [['Tower of Agents', 'Neo4j'], ['Tower of Agents', 'MCP'], ['Tower of Agents', 'LangGraph'], ['Advoksha', 'FastAPI'], ['Advoksha', 'LangGraph'], ['LessonBuild', 'PostgreSQL'], ['LessonBuild', 'LangGraph'], ['Razu', 'MCP'], ['GraphRAG', 'Neo4j'], ['AI memory layer', 'Langfuse + LiteLLM'], ['AI memory layer', 'Claude Code'], ['Security skill', 'OWASP Top 10'], ['Security skill', 'Semgrep'], ['Notchbee', 'Claude Code'], ['AMC Copilot', 'WordPress Core'], ['AbilityHub', 'MCP'], ['Backend pipeline', 'Claude Code'], ['Backend pipeline', 'WordPress Core'], ['Gutenberg blocks', 'Next.js'], ['Gutenberg blocks', 'React']]
 };
 
 // ---------- state ----------
