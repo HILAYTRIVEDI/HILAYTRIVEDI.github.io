@@ -8,6 +8,7 @@ Commands (stdlib only, run from anywhere):
   python3 tools/blog.py new "Post title" [--tags a,b]   create blog/posts/<slug>.json as a draft
   python3 tools/blog.py import path/to/post.md          convert Markdown (+ front matter) to a post JSON
   python3 tools/blog.py build [--drafts]                validate every post, write blog/index.json + blog/feed.xml
+                                                        and the three newest posts into index.html
 
 Typical flow: new/import -> edit the JSON -> set "draft": false -> build -> git add/commit/push.
 """
@@ -128,10 +129,36 @@ def cmd_build(args) -> int:
     manifest = {"schema": SCHEMA_VERSION, "posts": entries}
     (BLOG / "index.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     write_feed([e for e in entries if not e.get("draft")])
+    write_home([e for e in entries if not e.get("draft")])
     drafts = sum(1 for p in posts if p.get("draft"))
     print(f"Built blog/index.json + blog/feed.xml: {len(entries)} listed, {drafts} draft(s) total"
           + (" (drafts INCLUDED, rebuild without --drafts before committing)" if args.drafts else ""))
     return 0
+
+
+def write_home(entries: list[dict]) -> None:
+    """Put the newest posts straight into the portfolio page, so they show without a fetch."""
+    colours = [("lemon", "coral"), ("sky", "lemon"), ("porcelain", "coral")]
+    latest = entries[:3]
+
+    def card(i: int, e: dict) -> str:
+        d = dt.date.fromisoformat(e["date"])
+        text = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", e["summary"]).replace("**", "").replace("`", "")
+        a, b = colours[i % 3]
+        wide = " wide" if i == 0 and len(latest) % 2 else ""
+        return (f'<a class="slab post{wide} rise" style="--a:var(--{a});--b:var(--{b})" href="blog/post.html?p={e["slug"]}">'
+                f'<span class="face"></span><span class="art" data-art="{e["slug"]}"></span><div class="txt">'
+                f'<span class="kick">{d.day} {d:%b %Y}, {e["readingMinutes"]} min read</span>'
+                f'<h3>{xesc(e["title"])}</h3><p>{xesc(text)}</p></div></a>')
+
+    page = ROOT / "index.html"
+    html = page.read_text(encoding="utf-8")
+    start, end = "<!-- posts:start -->", "<!-- posts:end -->"
+    if html.count(start) != 1 or html.count(end) != 1:
+        sys.exit("index.html: the posts markers are missing")
+    head, rest = html.split(start)
+    cards = "\n".join(card(i, e) for i, e in enumerate(latest))
+    page.write_text(f"{head}{start}\n{cards}\n{end}{rest.split(end)[1]}", encoding="utf-8")
 
 
 def write_feed(entries: list[dict]) -> None:

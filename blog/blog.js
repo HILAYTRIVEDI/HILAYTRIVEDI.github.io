@@ -57,11 +57,12 @@ async function initIndex() {
       (!term || (p.title + ' ' + p.summary + ' ' + p.tags.join(' ')).toLowerCase().includes(term)));
     chips.innerHTML = ['', ...tags].map((t) => `<button class="b-chip" data-tag="${esc(t)}" aria-pressed="${t === tag}">${t ? esc(t) : 'All'}</button>`).join('');
     count.textContent = `${shown.length} of ${posts.length} post${posts.length === 1 ? '' : 's'}`;
-    list.innerHTML = shown.length ? shown.map((p) => `<li class="b-card"><a class="slab" href="post.html?p=${encodeURIComponent(p.slug)}">
-      <span class="face"></span><div class="b-card-top"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time><span>${p.readingMinutes} min read</span></div>
+    list.innerHTML = shown.length ? shown.map((p, i) => `<li class="b-card"><a class="slab post${i === 0 && shown.length % 2 ? ' wide' : ''}" href="post.html?p=${encodeURIComponent(p.slug)}">
+      <span class="face"></span><span class="art" data-art="${esc(p.slug)}"></span><div class="txt"><div class="b-card-top"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time><span>${p.readingMinutes} min read</span></div>
       <h2>${esc(p.title)}</h2><p>${inline(p.summary.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1'))}</p>
-      <div class="b-tags">${p.draft ? '<span class="tag b-draft">Draft</span>' : ''}${p.tags.map((t) => `<span class="tag tag-neutral">${esc(t)}</span>`).join('')}</div>
+      <div class="b-tags">${p.draft ? '<span class="tag b-draft">Draft</span>' : ''}${p.tags.map((t) => `<span class="tag tag-neutral">${esc(t)}</span>`).join('')}</div></div>
     </a></li>`).join('') : `<li class="b-empty" style="grid-column:1/-1">${posts.length ? 'No posts match.' : 'No posts yet. Check back soon.'}</li>`;
+    Page.paint(list);
     const u = new URLSearchParams(); if (tag) u.set('tag', tag); if (term) u.set('q', q.value.trim());
     history.replaceState(null, '', u.toString() ? '?' + u : location.pathname);
   };
@@ -86,13 +87,13 @@ async function initPost() {
   const words = post.blocks.map((b) => [b.text, b.code, b.caption, ...(b.items || [])].join(' ')).join(' ').split(/\s+/).filter(Boolean).length;
   const mins = Math.max(1, Math.round(words / 220));
   const heads = post.blocks.filter((b) => b.type === 'h2');
-  const toc = heads.length > 1 ? `<aside class="p-toc" aria-label="On this page"><div class="a-label">On this page</div><ol>${heads.map((h) => `<li><a href="#${esc(slug(h.text))}">${inline(h.text)}</a></li>`).join('')}</ol></aside>` : '';
-  art.innerHTML = `<div class="p-grid${toc ? ' has-toc' : ''}"><div class="p-main"><header class="p-head">
+  art.innerHTML = `<span class="art" data-art="${esc(post.slug)}"></span><div class="p-main"><header class="p-head">
       <div class="b-tags">${post.draft ? '<span class="tag b-draft">Draft</span>' : ''}${post.tags.map((t) => `<a class="tag tag-accent" href="./?tag=${encodeURIComponent(t)}" style="text-decoration:none">${esc(t)}</a>`).join('')}</div>
       <h1>${esc(post.title)}</h1>
       <div class="p-sub"><span>${esc(fmtDate(post.date))}</span>${post.updated ? `<span>Updated ${esc(fmtDate(post.updated))}</span>` : ''}<span>${mins} min read</span><span style="margin-left:auto">${esc(post.author || 'Hilay Trivedi')}</span></div>
     </header>
-    <div class="p-body">${post.blocks.map((b) => (BLOCKS[b.type] || (() => ''))(b)).join('')}</div></div>${toc}</div>`;
+    <div class="p-body">${post.blocks.map((b) => (BLOCKS[b.type] || (() => ''))(b)).join('')}</div></div>`;
+  Page.paint(art); Page.contents(heads.map((h) => ({ id: slug(h.text), label: h.text.replace(/[*`]/g, '') })));
 
   const list = manifest.posts || [], i = list.findIndex((p) => p.slug === s);
   if (i !== -1 && list.length > 1) {

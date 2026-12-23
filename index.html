@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#032b2d">
 <link rel="icon" type="image/webp" href="assets/logo.webp">
 <link rel="preload" href="assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 <link rel="alternate" type="application/rss+xml" title="Hilay Trivedi: Writing" href="blog/feed.xml">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -78,7 +78,7 @@
 <section class="sec" id="teaching">
   <div class="in">
     <div class="head" data-on><div class="glyph" aria-hidden="true"><span><i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i><i style="--i:0;--c:#f4f6ee"></i></span></div><h2>Teaching</h2><p>Building AI in the open</p></div>
-    <div class="grid" style="--min:300px">
+    <div class="grid two">
       <article class="slab rise" style="--a:var(--coral);--b:var(--sky)"><span class="face"></span><span class="kick">Code, Oct 2026</span><h3>Agent harness from scratch</h3><p>A coding agent built in Python in six steps, with no agent framework: agent loop, tools, streaming, permissions, memory and context compaction. Each step is its own branch.</p><div class="row push"><a class="link" href="https://github.com/HILAYTRIVEDI/harness-demo" target="_blank" rel="noopener">GitHub</a><a class="link" href="blog/post.html?p=build-an-ai-agent-harness-in-python">Read the post</a></div></article>
       <article class="slab rise" style="--a:var(--lemon);--b:var(--coral)"><span class="face"></span><span class="kick">Video, since Oct 2026</span><h3>AI channel</h3><p>I explain how AI systems work and how to build them, on YouTube and Instagram.</p><div class="row push"><a class="link" href="https://www.youtube.com/@HilayTrivedi" target="_blank" rel="noopener">YouTube</a><a class="link" href="https://www.instagram.com/hilaytrivedi.ai/" target="_blank" rel="noopener">Instagram</a></div></article>
       <article class="slab rise" style="--a:var(--sky);--b:var(--lemon)"><span class="face"></span><span class="kick">Behind the scenes</span><h3>Studio harness</h3><p>My own Claude Code pipeline for the channel. It takes a video from research and script to motion graphics and final render. I approve each key stage, and results after posting feed back into its rules.</p></article>
@@ -87,7 +87,11 @@
   </div>
 </section>
 
-<section class="sec l" id="writing"><div class="in"><div class="head" data-on><div class="glyph" aria-hidden="true"><span><i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i><i style="--i:0;--c:#f4f6ee"></i></span></div><h2>Writing</h2><p><a class="link" href="blog/">All posts</a></p></div><div class="grid" style="--min:300px" id="posts"><p><a class="link" href="blog/">Read the blog</a></p></div></div></section>
+<section class="sec l" id="writing"><div class="in"><div class="head" data-on><div class="glyph" aria-hidden="true"><span><i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i><i style="--i:0;--c:#f4f6ee"></i></span></div><h2>Writing</h2><p><a class="link" href="blog/">All posts</a></p></div><div class="grid two" id="posts"><!-- posts:start -->
+<a class="slab post wide rise" style="--a:var(--lemon);--b:var(--coral)" href="blog/post.html?p=is-the-ai-bubble-bursting"><span class="face"></span><span class="art" data-art="is-the-ai-bubble-bursting"></span><div class="txt"><span class="kick">7 Nov 2026, 4 min read</span><h3>Is the AI bubble bursting? What two earlier crashes can tell us</h3><p>AI has crashed twice before, each time because promises outran proof. Using a credit card as the model, here is how both crashes happened, what is different now, and three questions to ask of any AI headline.</p></div></a>
+<a class="slab post rise" style="--a:var(--sky);--b:var(--lemon)" href="blog/post.html?p=build-an-ai-agent-harness-in-python"><span class="face"></span><span class="art" data-art="build-an-ai-agent-harness-in-python"></span><div class="txt"><span class="kick">7 Nov 2026, 5 min read</span><h3>Build your own AI agent harness from scratch in Python</h3><p>A coding agent is a model plus a harness: the loop, tools, prompt, safety checks and memory around it. Here is one built from scratch in six small steps, with the code that matters at each layer.</p></div></a>
+<a class="slab post rise" style="--a:var(--porcelain);--b:var(--coral)" href="blog/post.html?p=ai-evals-explained-how-to-test-your-ai-app"><span class="face"></span><span class="art" data-art="ai-evals-explained-how-to-test-your-ai-app"></span><div class="txt"><span class="kick">7 Nov 2026, 11 min read</span><h3>AI evals explained: how to test your AI app</h3><p>A benchmark score tells you what to try, not what to ship. Here are the five ways AI gets graded, how to grade a search app and an agent, and the routine that turns it into a one-page eval plan for your own app.</p></div></a>
+<!-- posts:end --></div></div></section>
 
 <section class="sec" id="about">
   <div class="in">
@@ -116,7 +120,8 @@
 </section>
 </main>
 <footer class="foot-line"><span>© 2026 Hilay Trivedi</span><span>Ahmedabad, India (Remote, worldwide)</span></footer>
-<script src="main.js"></script>
+<script src="page.js?v=2"></script>
+<script src="main.js?v=2"></script>
 <script src="assets/hero.min.js" defer></script>
 </body>
 </html>

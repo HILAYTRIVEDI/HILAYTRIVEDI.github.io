@@ -106,11 +106,6 @@ $('cards').addEventListener('click', (e) => { const b = e.target.closest('button
 $('jobs').innerHTML = EXPERIENCE.map((e, i) => `<details class="job"${i ? '' : ' open'}><summary><time>${esc(e.period)}</time><div><h3>${esc(e.role)}</h3><p>${esc(e.org)}, ${esc(e.place)}</p></div>${GLYPH}</summary>${dots(e.bullets)}</details>`).join('');
 $('skillList').innerHTML = SKILLS.map(([t, x], i) => `<li class="rise" style="--c:var(--${['coral', 'lemon', 'sky', 'porcelain'][i % 4]})"><h3>${esc(t)}</h3><p>${esc(x)}</p></li>`).join('');
 $('eduList').innerHTML = EDUCATION.map((e) => `<li class="rise"><span class="yr">${esc(e.period)}</span><div><h3>${esc(e.title)}</h3>${e.note ? `<p>${esc(e.note)}</p>` : ''}</div></li>`).join('');
-fetch('blog/index.json').then((r) => r.json()).then(({ posts }) => {
-  const list = posts.filter((p) => !p.draft).slice(0, 3); if (!list.length) return;
-  $('posts').innerHTML = list.map((p, i) => `<a class="slab rise" style="${layers(i + 1)}" href="blog/post.html?p=${encodeURIComponent(p.slug)}"><span class="face"></span><span class="kick">${new Date(p.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}, ${p.readingMinutes} min read</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></a>`).join('');
-  watch($('posts'));
-}).catch(() => {});
 
 // ---------- arriving on screen ----------
 function count(el) {
@@ -122,6 +117,8 @@ const seen = new IntersectionObserver((list) => list.forEach(({ isIntersecting, 
 }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 function watch(root) { root.querySelectorAll('.rise, [data-on]').forEach((el) => { if (el.parentElement.closest('[data-on]')) return; const k = [...el.parentElement.children].filter((c) => c.classList.contains('rise')).indexOf(el); el.style.setProperty('--d', `${Math.max(0, k % 4) * 0.07}s`); seen.observe(el); }); document.querySelectorAll('[data-on] .rise').forEach((el, i) => el.style.setProperty('--d', `${(i % 4) * 0.08}s`)); }
 watch(document);
+
+Page.contents([{ id: 'track', label: 'Intro' }, ...[...document.querySelectorAll('main section[id] h2')].filter((h) => !h.closest('#hero')).map((h) => ({ id: h.closest('section').id, label: h.textContent }))]);
 
 // ---------- navigation ----------
 const nav = $('nav'), track = $('track'), menu = nav.querySelector('.menu'), links = [...nav.querySelectorAll('.links a')], places = links.map((a) => document.querySelector(a.hash)); let queued = 0;
