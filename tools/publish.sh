@@ -9,7 +9,8 @@ rm -rf .tmp_build
 STUDY_PUBLIC=1 STUDY_OUT=.tmp_build tools/.venv/bin/python tools/build_study.py --force "$@"
 rm -rf "$DEST" && mkdir -p .tmp_enc
 STATICRYPT_PASSWORD="$STUDY_PASSWORD" npx --yes staticrypt@3 .tmp_build -r -d .tmp_enc --short --remember 30 \
-  --template-title "Study hub" --template-instructions "Enter the password to open the study hub." --config false
+  --template-title "Study hub" --template-instructions "Enter the password to open the study hub." --config false \
+  --template-button "Open" --template-color-primary "#0b5a57" --template-color-secondary "#032b2d"
 mv .tmp_enc/.tmp_build "$DEST" && rmdir .tmp_enc && rm -rf .tmp_build
 find "$DEST" -name '*.html' -exec sed -i '' 's|<head>|<head><meta name="robots" content="noindex,nofollow">|' {} +
 echo "Built $DEST. Review, then: git add -A && git commit && git push"

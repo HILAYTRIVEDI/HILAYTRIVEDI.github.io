@@ -45,7 +45,7 @@
     const box = document.createElement('nav'); box.className = 'toc'; box.setAttribute('aria-label', 'On this page');
     box.innerHTML = '<button class="toc-dot" aria-expanded="false" aria-controls="toc-list" aria-label="On this page"><i></i></button><div class="toc-list" id="toc-list"><p>On this page</p><ol></ol></div>';
     const dot = box.firstChild, ol = box.querySelector('ol');
-    items.forEach(({ id, label }) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + id; a.textContent = label; li.append(a); ol.append(li); });
+    items.forEach(({ id, label, sub }) => { const li = document.createElement('li'); if (sub) li.className = 'sub'; const a = document.createElement('a'); a.href = '#' + id; a.textContent = label; li.append(a); ol.append(li); });
     document.body.append(box);
     const links = [...ol.querySelectorAll('a')], spots = items.map((i) => document.getElementById(i.id)); let queued = 0;
     const show = (on) => { box.classList.toggle('open', on); dot.setAttribute('aria-expanded', on); if (on) links.find((a) => a.hasAttribute('aria-current'))?.scrollIntoView({ block: 'nearest', behavior: 'instant' }); };

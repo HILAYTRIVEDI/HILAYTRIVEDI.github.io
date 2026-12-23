@@ -5,6 +5,9 @@ Sources are read in place from the "AIML Lessons" folder. Nothing is copied
 except rendered HTML . Re-run after adding notes or notebooks:
 
     tools/.venv/bin/python tools/build_study.py [--force]
+
+Setup, once:
+    uv venv tools/.venv && uv pip install --python tools/.venv/bin/python markdown==3.10 nbformat nbconvert ipython
 """
 import html
 import os
@@ -161,12 +164,16 @@ def page(title, body, depth, extra_head="", bodyclass=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>{esc(title)} · Study hub</title>
-<link rel="stylesheet" href="{up}../styles.css">
+<meta name="theme-color" content="#032b2d">
+<link rel="icon" type="image/webp" href="{up}../assets/logo.webp">
+<link rel="stylesheet" href="{up}../site.css?v=3">
 <link rel="stylesheet" href="{up}study.css">{extra_head}
 </head><body class="{bodyclass}">
-<header class="sh-top"><a class="nav-brand" href="{up}index.html">Study hub</a>
-<span class="sh-private">Private · local only · not published</span></header>
+<header class="site-nav solid"><a class="brand" href="{up}index.html">Study hub</a>
+<span class="sh-tag">{"Private" if PUBLIC else "Private, on this computer only"}</span></header>
 {body}
+<script src="{up}../page.js?v=3"></script>
+<script>Page.contents([...document.querySelectorAll('.sh-course h2,.sh-md :is(h2,h3)[id]')].map(h=>({{id:h.id||h.closest('section').id,label:h.textContent,sub:h.tagName==='H3'}})));</script>
 </body></html>"""
 
 
@@ -175,19 +182,18 @@ MD = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists",
 
 
 def render_md(src: Path, dst: Path, title: str, related: tuple[str, str] | None = None):
-    related_link = (f'<p class="sh-related"><a href="{esc(related[0])}">{esc(related[1])}</a></p>' if related else "")
+    related_link = (f'<a class="link sh-related" href="{esc(related[0])}">{esc(related[1])}</a>' if related else "")
     if fresh(src, dst) and dst.stat().st_mtime >= Path(__file__).stat().st_mtime:
         current = dst.read_text(encoding="utf-8")
-        link_matches = related_link in current if related_link else 'class="sh-related"' not in current
+        link_matches = related_link in current if related_link else 'sh-related"' not in current
         if link_matches:
             return
     MD.reset()
     body = MD.convert(src.read_text(encoding="utf-8"))
-    toc = MD.toc
     depth = len(dst.relative_to(OUT).parts) - 1
     up = "../" * depth
-    html_ = page(title, f"""<div class="sh-note"><aside class="sh-toc"><a href="{up}index.html">&larr; Hub</a>{related_link}{toc}</aside>
-<article class="sh-md">{body}</article></div>""", depth)
+    html_ = page(title, f"""<main class="sh-note"><div class="sh-back"><a class="link" href="{up}index.html">All topics</a>{related_link}</div>
+<article class="sh-md">{body}</article></main>""", depth)
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(html_, encoding="utf-8")
 
@@ -206,8 +212,8 @@ def render_nb(src: Path, dst: Path):
     except Exception as e:  # unreadable/corrupt notebooks shouldn't break the hub
         print(f"  ! skipped {src.name}: {e}")
         return False
-    bar = ('<div style="font:600 13px Archivo,system-ui;padding:8px 16px;background:#201e1d;color:#f3f2f2">'
-           f'Study hub · rendered read-only copy of <code>{esc(src.relative_to(ROOT))}</code></div>')
+    bar = ('<div style="font:600 15px Funnel Display,system-ui;padding:12px 20px;background:#032b2d;color:#f4f6ee">'
+           f'Study hub, read-only copy of <code>{esc(src.relative_to(ROOT))}</code></div>')
     body = re.sub(r"(<body[^>]*>)", r"\1" + bar.replace("\\", "\\\\"), body, count=1)
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(body, encoding="utf-8")
@@ -233,10 +239,10 @@ def file_rows(folder: Path, hub_dir: Path):
         items = []
         for f in files:
             ext = f.suffix.lower()
-            mine = " <span class=\"tag tag-accent\">mine</span>" if "Hilay_Trivedi" in f.name else ""
+            mine = " <span class=\"mine\">mine</span>" if "Hilay_Trivedi" in f.name else ""
             raw = rel(f, hub_dir)
             if ext == ".ipynb" and PUBLIC:
-                items.append(f'<li class="sh-item" data-k="nb">{esc(f.stem)}{mine} <span class="tag tag-outline">local only</span></li>')
+                items.append(f'<li class="sh-item" data-k="nb">{esc(f.stem)}{mine} <span class="sh-src">on my computer only</span></li>')
             elif ext == ".ipynb":
                 dst = OUT / "nb" / f.relative_to(AIML).with_suffix(".html")
                 ok = render_nb(f, dst)
@@ -268,10 +274,10 @@ def note_href(dst: Path, prefix, hub_dir: Path):
     return href
 
 
-def topic_block(t, hub_dir: Path):
+def topic_block(t, hub_dir: Path, colours: str = ""):
     title = t["t"]
     if t.get("locked"):
-        return (f'<article class="card sh-mod" data-s="{esc(title.lower())}"><h3 class="card-title">{esc(title)}</h3>'
+        return (f'<article class="slab sh-mod" style="{colours}" data-s="{esc(title.lower())}"><span class="face"></span><h3>{esc(title)}</h3>'
                 '<p class="sh-none">Coming soon.</p></article>')
     links = []
     plain = ""
@@ -286,11 +292,11 @@ def topic_block(t, hub_dir: Path):
             if not plain:
                 guide = OUT / "plain" / dst.name
                 href = note_href(guide, prefix, hub_dir)
-                plain = f'<a class="btn btn-primary" href="{esc(href)}">Plain-language notes</a>'
+                plain = f'<a class="btn" href="{esc(href)}">Plain-language notes</a>'
             if label == "Notes":
                 label = "Detailed notes"
         href = note_href(dst, prefix, hub_dir)
-        links.append(f'<a class="btn btn-secondary" href="{esc(href)}">{esc(label)}</a>')
+        links.append(f'<a class="btn quiet" href="{esc(href)}">{esc(label)}</a>')
     mats, count = "", 0
     for fo in t.get("f", []):
         p = AIML / fo
@@ -299,15 +305,15 @@ def topic_block(t, hub_dir: Path):
             mats += f'<div class="sh-folder">{esc(re.sub(r"^\d+-", "", Path(fo).stem))}</div>{h}'
             count += c
     if count:
-        det = f'<details><summary>{count} notebooks / files</summary>{mats}</details>'
+        det = f'<details class="sh-more"><summary>{count} {"file" if count == 1 else "files"}</summary>{mats}</details>'
     elif not links:
         det = '<p class="sh-none">Coming soon.</p>'
     else:
         det = ""
-    tag = f'<span class="tag tag-outline">{EXT_TAG}</span>' if t.get("x") else ""
+    tag = f'<span class="sh-note-tag">{EXT_TAG}</span>' if t.get("x") else ""
     search = esc(f"{title} {mods_text(t)}".lower())
-    return (f'<article class="card sh-mod" data-s="{search}">'
-            f'<h3 class="card-title">{esc(title)}</h3>{tag}<div class="sh-links">{plain}{"".join(links)}</div>{det}</article>')
+    return (f'<article class="slab sh-mod" style="{colours}" data-s="{search}"><span class="face"></span>'
+            f'<h3>{esc(title)}</h3>{tag}<div class="sh-links">{plain}{"".join(links)}</div>{det}</article>')
 
 
 def mods_text(t):
@@ -329,7 +335,7 @@ def build():
         if src.exists():
             dst = OUT / "notes" / (src.stem + ".html")
             render_md(src, dst, name)
-            quick.append(f'<a class="btn btn-primary" href="{rel(dst, hub_dir)}">{name}</a>')
+            quick.append(f'<a class="btn" href="{rel(dst, hub_dir)}">{name}</a>')
     # every course note is rendered, since topic cards deep-link into them
     for n in sorted(NOTES.glob("*.md")):
         title = titleize(re.sub(r"^C\d_(M\d_|Assignment_?\d*_?)?", "", n.stem))
@@ -342,17 +348,18 @@ def build():
             related = (rel(guide, dst.parent), "Plain-language notes")
         render_md(n, dst, title, related)
 
-    sections, navl = [], []
-    for title, sid, topics in GROUPS:
-        cards = [topic_block(t, hub_dir) for t in topics]
-        tag = '<span class="tag tag-outline">Coming soon</span>' if all(t.get("locked") for t in topics) else ""
+    sections = []
+    pairs = [("coral", "sky"), ("lemon", "coral"), ("sky", "lemon"), ("porcelain", "coral")]
+    for gi, (title, sid, topics) in enumerate(GROUPS):
+        a, b = pairs[gi % 4]
+        cards = [topic_block(t, hub_dir, f"--a:var(--{a});--b:var(--{b})") for t in topics]
+        tag = f"<span>{len(topics)} topics</span>"
         sections.append(f'<section class="sh-course" id="{sid}"><div class="sh-chead"><h2>{esc(title)}</h2>{tag}</div>'
                         f'<div class="sh-grid">{"".join(cards)}</div></section>')
-        navl.append((sid, title))
-    nav = "".join(f'<a href="#{i}">{l}</a>' for i, l in navl)
-    body = f"""<main class="sh-main"><div class="sh-hero"><h1>My AIML study hub</h1>
+    glyph = "".join(f'<i style="--i:{4 - i};--c:{c}"></i>' for i, c in enumerate(("#f7df3e", "#8fd8ff", "#0d2f31", "#ff5b3a", "#f4f6ee")))
+    body = f"""<main class="sh-main"><div class="sh-hero"><div class="head"><div class="glyph on" aria-hidden="true"><span>{glyph}</span></div><h1 class="sh-title">My AIML study hub</h1></div>
 <div class="sh-links">{"".join(quick)}</div>
-<div class="sh-bar"><input id="q" class="input" type="search" placeholder="Filter topics and notebooks…" aria-label="Filter"><nav>{nav}</nav></div></div>
+<input id="q" class="input" type="search" placeholder="Find a topic or notebook" aria-label="Find a topic or notebook"></div>
 {"".join(sections)}</main>
 <script>
 const q=document.getElementById('q');
