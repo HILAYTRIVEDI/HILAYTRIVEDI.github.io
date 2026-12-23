@@ -3,286 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hilay Trivedi — Technical AI Lead</title>
-<meta name="description" content="Hilay Trivedi — Technical AI Lead, Senior Software Engineer and WordPress Core Contributor.">
-<link rel="stylesheet" href="styles.css">
+<title>Hilay Trivedi, Technical AI Lead</title>
+<meta name="description" content="Hilay Trivedi is a Technical AI Lead, Senior Software Engineer and WordPress Core contributor. How AI really works, and whether it holds up.">
+<meta name="theme-color" content="#032b2d">
+<link rel="icon" type="image/webp" href="assets/logo.webp">
+<link rel="preload" href="assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <link rel="alternate" type="application/rss+xml" title="Hilay Trivedi: Writing" href="blog/feed.xml">
-<style>
-  [hidden]{display:none!important}
-  .photo-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--color-surface);font-size:clamp(64px,10vw,140px);font-weight:800;letter-spacing:-0.05em}
-</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div id="root" style="min-height:100vh;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)">
+<a class="skip" href="#product">Skip the intro</a>
+<header class="site-nav" id="nav">
+  <a class="brand" href="#top">Hilay Trivedi</a>
+  <nav class="links" aria-label="Main"><a href="#work">Work</a><a href="#product">Notchbee</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="uploads/Hilay_Trivedi_Resume.pdf" target="_blank">Résumé</a>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Main"><a href="#work">Work</a><a href="#product">Notchbee</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav></details>
+</header>
+<main id="top">
 
-<!-- ───────── Layout A · Index ───────── -->
-<section id="top" data-layout="A" style="border-bottom:2px solid var(--color-divider)">
-  <header class="nav" style="padding:16px 32px;gap:28px">
-    <a href="#top" class="nav-brand" style="font-size:18px">Hilay Trivedi</a>
-    <nav style="display:flex;gap:24px;flex-wrap:wrap;font-size:14px;font-weight:600">
-      <a href="#about">About</a><a href="#product">Notchbee</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="blog/">Blog</a><a href="#contact">Contact</a>
-    </nav>
-    <a class="btn btn-primary" href="uploads/Hilay_Trivedi_Resume.pdf" target="_blank" style="justify-content:flex-start">Résumé ↓</a>
-  </header>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
-    <div style="padding:48px 32px 40px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:min(78vh,720px);border-right:2px solid var(--color-divider)">
-      <div data-intro style="display:flex;gap:10px;flex-wrap:wrap">
-        <span class="tag tag-accent">Technical AI Lead</span>
-        <span class="tag tag-neutral">Ahmedabad, India (Remote, worldwide)</span>
-        <a class="tag tag-neutral" href="#product">New · Notchbee for macOS →</a>
+<!-- Intro: a live 3D stack. Source in src/hero/, bundled to assets/hero.min.js -->
+<div id="track"><section id="hero" aria-label="Introduction">
+  <canvas id="stage" aria-hidden="true"></canvas><img id="still" alt="" src="assets/logo.webp"><div id="tag" aria-hidden="true"><span></span></div>
+  <div class="bar"></div>
+  <div class="copy"><h1>How AI really works, and whether it holds up.</h1>
+    <div class="swap"><p id="intro">I’m a Technical AI Lead. I build AI systems from scratch. Each layer of this H is one of them, so pick one to see what I built.</p>
+      <div id="detail" role="region" aria-labelledby="d-name" hidden><h2 id="d-name" tabindex="-1"></h2><p id="d-text"></p><div class="stat"><span id="d-num"></span><span id="d-unit"></span></div><h3>How it works</h3><ul id="d-how"></ul><p class="stack"><b>Built with</b> <span id="d-stack"></span></p><div class="acts"><span id="d-links"></span><button id="next"></button><button id="back">Close</button></div></div></div></div>
+  <div class="foot"><div class="hint"><span id="hint">Scroll to go through what I built.</span><button id="toggle">Build it again</button></div>
+    <ul id="layers"><li style="--n:0"><button aria-pressed="false" style="--c:#f4f6ee">Notchbee</button></li><li style="--n:1"><button aria-pressed="false" style="--c:#ff5b3a">Tower of Agents</button></li><li style="--n:2"><button aria-pressed="false" style="--c:linear-gradient(#0d2f31 25%,#f7df3e 25% 50%,#8fd8ff 50% 75%,#ff5b3a 75%)">Studio harness</button></li><li style="--n:3"><button aria-pressed="false" style="--c:#8fd8ff">Advoksha</button></li><li style="--n:4"><button aria-pressed="false" style="--c:#f7df3e">Backend pipeline</button></li><li style="--n:5"><button aria-pressed="false" style="--c:#d5d9d0">AbilityHub</button></li></ul></div>
+</section></div>
+
+<section class="sec" id="product">
+  <div class="in">
+    <div class="head" data-on><div class="glyph" aria-hidden="true"><span><i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i><i style="--i:0;--c:#f4f6ee"></i></span></div><h2>Notchbee</h2><p>Designed, built and launched by me, since Nov 2026</p></div>
+    <div class="nb">
+      <div class="copy2">
+        <p class="lead rise">Coding agents in the MacBook notch. Run Claude, Codex and Cursor sessions without switching apps.</p>
+        <ul class="dots rise">
+          <li>Start sessions, approve shell commands with one key, and answer agent questions right from the notch.</li>
+          <li>Follow Claude Code and Codex sessions started in a terminal or IDE, and approve their requests from the same place.</li>
+          <li>Built on a rebranded open-source agent engine with all telemetry removed.</li>
+          <li>Shipped 5 releases in 3 weeks through Sparkle auto-updates, adding attachments, usage limits, Mac actions, session tags and notch tools for agents over MCP.</li>
+        </ul>
+        <p class="stackline rise">Free, open source and MIT-licensed. Built with Swift, SwiftUI, Sparkle and MCP.</p>
+        <div class="row rise"><a class="btn coral" href="https://notchbee.vercel.app" target="_blank" rel="noopener">Get Notchbee</a><a class="link" href="https://www.producthunt.com/products/notchbee" target="_blank" rel="noopener">Product Hunt</a><a class="link" href="https://github.com/HILAYTRIVEDI/notchbee" target="_blank" rel="noopener">GitHub</a></div>
       </div>
-      <h1 style="margin:0;font-size:clamp(72px,11vw,184px);line-height:0.84;letter-spacing:-0.045em;font-weight:800">
-        <span style="display:block;overflow:hidden;padding-bottom:0.04em"><span data-intro-line style="display:block">Hilay</span></span>
-        <span style="display:block;overflow:hidden;padding-bottom:0.04em"><span data-intro-line style="display:block;color:var(--color-accent)">Trivedi</span></span>
-      </h1>
-      <div style="display:flex;flex-direction:column;gap:24px">
-        <p data-intro style="margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.35;max-width:34ch;text-wrap:pretty">Technical AI Lead  |  Senior Software Engineer  |  WordPress Core Contributor</p>
-        <div data-intro style="display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn btn-primary" href="#work" style="min-width:180px;justify-content:flex-start">Selected work →</a>
-          <a class="btn btn-secondary" href="#contact" style="min-width:160px;justify-content:flex-start">Get in touch</a>
+      <div class="scene" data-on data-scene>
+        <div class="rig" id="rig">
+          <i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i>
+          <div class="mac" style="--i:0"><div class="notch"><div class="t"><span>Claude in my-app</span><span id="nb-state" role="status">needs approval</span></div><code id="nb-cmd">$ npm test &amp;&amp; git push</code><div class="row" style="gap:8px"><button class="ok" id="nb-ok">Approve</button><button id="nb-no">Deny</button></div></div><div class="lines" aria-hidden="true"><b></b><b></b><b></b></div></div>
         </div>
       </div>
     </div>
-    <div data-cursor style="position:relative;min-height:520px;background:var(--color-surface)">
-      <div data-gl style="position:absolute;inset:0"></div>
-      <div style="position:absolute;top:20px;left:24px;right:24px;display:flex;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;pointer-events:none">
-        <span>Fig. 01 — Systems map</span><span style="display:flex;gap:14px"><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:var(--color-accent)"></span>System</span><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;background:var(--color-text)"></span>Tool / skill</span></span>
-      </div>
-      <div style="position:absolute;bottom:20px;left:24px;right:24px;display:flex;justify-content:space-between;gap:16px;font-size:12px;pointer-events:none">
-        <span>6 domains · 13 systems · 15 tools</span><span>Hover a node · drag to rotate</span>
-      </div>
+    <div class="facts" data-on><div class="rise"><div class="num"><span data-count="5">5</span></div><p>releases shipped in three weeks</p></div><div class="rise"><div class="num"><span data-count="3">3</span></div><p>coding agents: Claude, Codex and Cursor</p></div><div class="rise"><div class="num"><span data-count="1">1</span></div><p>key to approve a shell command</p></div><div class="rise"><div class="num"><span data-count="0">0</span></div><p>telemetry. All of it was removed</p></div></div>
+  </div>
+</section>
+
+<section class="sec l" id="work"><div class="in"><div class="head" data-on><div class="glyph" aria-hidden="true"><span><i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i><i style="--i:0;--c:#f4f6ee"></i></span></div><h2>Selected work</h2><p>Eight systems. Open one to see how it works.</p></div><div class="grid" id="cards"></div></div></section>
+
+<section class="sec" id="experience"><div class="in"><div class="head" data-on><div class="glyph" aria-hidden="true"><span><i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i><i style="--i:0;--c:#f4f6ee"></i></span></div><h2>Experience</h2><p>2020 to today</p></div><div id="jobs"></div></div></section>
+
+<section class="sec l" id="opensource">
+  <div class="in">
+    <div class="head" data-on><div class="glyph" aria-hidden="true"><span><i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i><i style="--i:0;--c:#f4f6ee"></i></span></div><h2>Open source</h2><p><a class="link" href="https://profiles.wordpress.org/hilayt24" target="_blank" rel="noopener">My WordPress.org profile</a></p></div>
+    <div class="facts" data-on><div class="rise"><div class="num"><span data-count="8">8</span></div><p>WordPress releases credited, between 5.9 and 7.1</p></div><div class="rise"><div class="num"><span data-count="18">18</span>+</div><p>credited contributions: 9 Core, 5 Meta, 4 Gutenberg</p></div><div class="rise"><div class="num"><span data-count="3">3</span></div><p>PRs merged in the official WordPress AI plugin</p></div><div class="rise"><div class="num"><span data-count="7">7</span></div><p>WordPress.org badges across multiple teams, including AI</p></div></div>
+    <div class="cols">
+      <div class="rise"><h3>WordPress Core</h3><p>Credited contributor on 8 releases between 5.9 and 7.1, with credit on 9 Core commits (coding standards, date/time, site health, PHP deprecations, admin UX). Part of the initial Core AI team; proposed the Unified AI Management Layer (LLM abstraction for plugins and themes), open as a GitHub proposal.</p></div>
+      <div class="rise"><h3>WordPress AI plugin</h3><p>Merged AI usage by plugin, theme or core (<a href="https://github.com/WordPress/ai/pull/1418" target="_blank" rel="noopener">#1418</a>) and monthly token-limit warnings (<a href="https://github.com/WordPress/ai/pull/1419" target="_blank" rel="noopener">#1419</a>), both on the 1.7.0 milestone, plus category filters for abilities (<a href="https://github.com/WordPress/ai/pull/355" target="_blank" rel="noopener">#355</a>). Two follow-ups that block over-limit use are in review.</p></div>
+      <div class="rise"><h3>Gutenberg and Meta</h3><p>Color support for Query Total block, margin control for Embed Preview, accessibility and dynamic block fixes; 4 merged Gutenberg PRs and credit on 5 Meta commits. Plugin author: Revision Buster (WP-CLI + admin UI).</p></div>
     </div>
   </div>
 </section>
 
-<!-- ───────── Layout B · Poster ───────── -->
-<section data-layout="B" hidden style="position:relative;background:var(--color-accent);color:var(--color-text);min-height:min(100vh,980px);display:flex;flex-direction:column;overflow:hidden">
-  <div data-gl data-cursor style="position:absolute;top:0;right:0;bottom:0;left:38%"></div>
-  <header style="position:relative;display:flex;align-items:center;gap:28px;padding:18px 32px;border-bottom:2px solid var(--color-text);flex-wrap:wrap">
-    <a href="#top" style="font-weight:800;font-size:18px;margin-right:auto;color:var(--color-text)">Hilay Trivedi</a>
-    <nav style="display:flex;gap:24px;flex-wrap:wrap;font-size:14px;font-weight:600">
-      <a href="#about" style="color:var(--color-text)">About</a><a href="#product" style="color:var(--color-text)">Notchbee</a><a href="#work" style="color:var(--color-text)">Work</a><a href="#experience" style="color:var(--color-text)">Experience</a><a href="blog/" style="color:var(--color-text)">Blog</a><a href="#contact" style="color:var(--color-text)">Contact</a>
-    </nav>
-    <a class="btn" href="uploads/Hilay_Trivedi_Resume.pdf" target="_blank" style="background:var(--color-text);color:var(--color-bg);justify-content:flex-start">Résumé ↓</a>
-  </header>
-  <div style="position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:32px;padding:48px 32px 40px;pointer-events:none">
-    <p data-intro style="margin:0;font-size:14px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Technical AI Lead  |  Senior Software Engineer  |  WordPress Core Contributor</p>
-    <h1 style="margin:0;font-size:clamp(84px,16vw,300px);line-height:0.8;letter-spacing:-0.055em;font-weight:800;color:var(--color-text)">
-      <span style="display:block;overflow:hidden;padding-bottom:0.05em"><span data-intro-line style="display:block">Hilay</span></span>
-      <span style="display:block;overflow:hidden;padding-bottom:0.05em"><span data-intro-line style="display:block">Trivedi</span></span>
-    </h1>
-    <div data-intro style="display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto">
-      <a class="btn" href="#work" style="background:var(--color-text);color:var(--color-bg);min-width:180px;justify-content:flex-start">Selected work →</a>
-      <a class="btn" href="#contact" style="border:2px solid var(--color-text);color:var(--color-text);min-width:160px;justify-content:flex-start">Get in touch</a>
-    </div>
-  </div>
-</section>
-<div id="posterNav" data-layout="B" hidden style="position:sticky;top:0;z-index:40;background:var(--color-bg);border-bottom:2px solid var(--color-divider);display:flex;overflow-x:auto"></div>
-
-<!-- ───────── Stats ───────── -->
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-bottom:2px solid var(--color-divider)">
-  <div data-reveal style="padding:28px 32px;border-right:2px solid var(--color-divider)"><div style="font-size:clamp(48px,5vw,72px);font-weight:800;letter-spacing:-0.04em;line-height:1"><span data-count="6">6</span></div><div style="font-size:14px;margin-top:8px">years in fully remote roles</div></div>
-  <div data-reveal style="padding:28px 32px;border-right:2px solid var(--color-divider)"><div style="font-size:clamp(48px,5vw,72px);font-weight:800;letter-spacing:-0.04em;line-height:1"><span data-count="200">200</span>+</div><div style="font-size:14px;margin-top:8px">landing pages shipped in 6 weeks</div></div>
-  <div data-reveal style="padding:28px 32px;border-right:2px solid var(--color-divider)"><div style="font-size:clamp(48px,5vw,72px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:var(--color-accent)"><span data-count="32">32</span>%</div><div style="font-size:14px;margin-top:8px">less token usage per task</div></div>
-  <div data-reveal style="padding:28px 32px"><div style="font-size:clamp(48px,5vw,72px);font-weight:800;letter-spacing:-0.04em;line-height:1"><span data-count="18">18</span>+</div><div style="font-size:14px;margin-top:8px">credited contributions to WordPress Core, Meta and Gutenberg</div></div>
-</div>
-
-<nav id="rail" style="position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:12px;transition:opacity .4s;opacity:0;pointer-events:none"></nav>
-
-<main id="main" style="transition:padding .4s;padding-left:0px">
-
-<section id="about" data-section style="padding:96px 32px 112px">
-  <div data-rule style="height:2px;background:var(--color-text);margin-bottom:24px"></div>
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:56px">
-    <h2 data-reveal style="margin:0;font-size:clamp(44px,6vw,96px);letter-spacing:-0.04em;line-height:0.9"><span style="color:var(--color-accent)">01</span> About</h2>
-    <span data-reveal style="font-size:14px;font-weight:600">Summary</span>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px;align-items:start">
-    <figure data-reveal style="margin:0;max-width:420px;border:2px solid var(--color-text)">
-      <div class="grayscale" style="aspect-ratio:1/1;overflow:hidden"><img src="uploads/photo.jpg" alt="Hilay Trivedi" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.outerHTML='<div class=&quot;photo-fallback&quot;>HT</div>'"></div>
-      <figcaption style="padding:10px 12px;font-size:12px;border-top:2px solid var(--color-text);display:flex;justify-content:space-between"><span>Hilay Trivedi</span><span>Ahmedabad, IN</span></figcaption>
-    </figure>
-    <div style="grid-column:span 2;min-width:min(100%,300px);display:flex;flex-direction:column;gap:28px">
-      <p data-reveal style="margin:0;font-size:clamp(22px,2.3vw,34px);line-height:1.25;letter-spacing:-0.01em;text-wrap:pretty">I’m a Technical AI Lead and Senior Software Engineer at rtCamp, a WordPress VIP Gold agency, where I lead the internal AI initiative and report to the CTO. I started in full-stack WordPress engineering and moved into AI systems: knowledge retrieval, memory for coding agents, and the permissions, approvals and review steps that let teams trust AI agents.</p>
-      <p data-reveal style="margin:0;font-size:18px;line-height:1.5;max-width:60ch;text-wrap:pretty">I’ve worked fully remote since the start of my career, delivering for enterprise publishers, fintech and government clients, and I own discovery, scoping and pricing for enterprise pre-sales. Outside work I build open-source tools like Notchbee, a macOS app for running coding agents from the MacBook notch, build multi-agent systems with LangGraph and GraphRAG, and contribute to WordPress Core.</p>
+<section class="sec" id="teaching">
+  <div class="in">
+    <div class="head" data-on><div class="glyph" aria-hidden="true"><span><i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i><i style="--i:0;--c:#f4f6ee"></i></span></div><h2>Teaching</h2><p>Building AI in the open</p></div>
+    <div class="grid" style="--min:300px">
+      <article class="slab rise" style="--a:var(--coral);--b:var(--sky)"><span class="face"></span><span class="kick">Code, Oct 2026</span><h3>Agent harness from scratch</h3><p>A coding agent built in Python in six steps, with no agent framework: agent loop, tools, streaming, permissions, memory and context compaction. Each step is its own branch.</p><div class="row push"><a class="link" href="https://github.com/HILAYTRIVEDI/harness-demo" target="_blank" rel="noopener">GitHub</a><a class="link" href="blog/post.html?p=build-an-ai-agent-harness-in-python">Read the post</a></div></article>
+      <article class="slab rise" style="--a:var(--lemon);--b:var(--coral)"><span class="face"></span><span class="kick">Video, since Oct 2026</span><h3>AI channel</h3><p>I explain how AI systems work and how to build them, on YouTube and Instagram.</p><div class="row push"><a class="link" href="https://www.youtube.com/@HilayTrivedi" target="_blank" rel="noopener">YouTube</a><a class="link" href="https://www.instagram.com/hilaytrivedi.ai/" target="_blank" rel="noopener">Instagram</a></div></article>
+      <article class="slab rise" style="--a:var(--sky);--b:var(--lemon)"><span class="face"></span><span class="kick">Behind the scenes</span><h3>Studio harness</h3><p>My own Claude Code pipeline for the channel. It takes a video from research and script to motion graphics and final render. I approve each key stage, and results after posting feed back into its rules.</p></article>
+      <article class="slab rise" style="--a:var(--porcelain);--b:var(--coral)"><span class="face"></span><span class="kick">Game, Nov 2026</span><h3>Thirty Days</h3><p>An unofficial 3D browser game about NVIDIA’s history, built with Claude and three.js. Plays on desktop and phone.</p><div class="row push"><a class="link" href="https://hilaytrivedi.github.io/thirty-days/" target="_blank" rel="noopener">Play</a><a class="link" href="https://github.com/HILAYTRIVEDI/thirty-days" target="_blank" rel="noopener">GitHub</a></div></article>
     </div>
   </div>
 </section>
 
-<section id="product" data-section style="padding:96px 32px 112px;border-top:2px solid var(--color-divider);background:var(--color-surface)">
-  <div data-rule style="height:2px;background:var(--color-text);margin-bottom:24px"></div>
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:56px">
-    <h2 data-reveal style="margin:0;font-size:clamp(44px,6vw,96px);letter-spacing:-0.04em;line-height:0.9"><span style="color:var(--color-accent)">02</span> Product</h2>
-    <span data-reveal style="font-size:14px;font-weight:600">Designed, built and launched by me · Since Nov 2026</span>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:start">
-    <div style="display:flex;flex-direction:column;gap:28px">
-      <div data-reveal style="display:flex;gap:10px;flex-wrap:wrap"><span class="tag tag-accent">macOS app</span><span class="tag tag-neutral">Free · MIT-licensed · Open source</span></div>
-      <h3 data-reveal style="margin:0;font-size:clamp(56px,8vw,128px);line-height:0.86;letter-spacing:-0.05em;font-weight:800">Notch<span style="color:var(--color-accent)">bee</span></h3>
-      <p data-reveal style="margin:0;font-size:clamp(22px,2.3vw,32px);line-height:1.25;letter-spacing:-0.01em;text-wrap:pretty">Coding agents in the MacBook notch. Run Claude, Codex and Cursor sessions without switching apps.</p>
-      <ul data-reveal style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;max-width:60ch">
-        <li style="font-size:16px;line-height:1.5;display:grid;grid-template-columns:18px 1fr"><span style="color:var(--color-accent);font-weight:800">—</span><span>Start sessions, approve shell commands with one key, and answer agent questions right from the notch.</span></li>
-        <li style="font-size:16px;line-height:1.5;display:grid;grid-template-columns:18px 1fr"><span style="color:var(--color-accent);font-weight:800">—</span><span>Follow Claude Code and Codex sessions started in a terminal or IDE, and approve their requests from the same place.</span></li>
-        <li style="font-size:16px;line-height:1.5;display:grid;grid-template-columns:18px 1fr"><span style="color:var(--color-accent);font-weight:800">—</span><span>Built on a rebranded open-source agent engine with all telemetry removed.</span></li>
-        <li style="font-size:16px;line-height:1.5;display:grid;grid-template-columns:18px 1fr"><span style="color:var(--color-accent);font-weight:800">—</span><span>Shipped 5 releases in 3 weeks through Sparkle auto-updates, adding attachments, usage limits, Mac actions, session tags and notch tools for agents over MCP.</span></li>
-      </ul>
-      <div data-reveal style="font-size:12px;line-height:1.5;letter-spacing:0.02em;text-transform:uppercase;font-weight:600">Swift · SwiftUI · Sparkle · MCP · Claude · Codex · Cursor</div>
-      <div data-reveal style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="https://notchbee.vercel.app" target="_blank" rel="noopener" style="min-width:180px;justify-content:flex-start">Get Notchbee ↗</a>
-        <a class="btn btn-secondary" href="https://www.producthunt.com/products/notchbee" target="_blank" rel="noopener" style="justify-content:flex-start">Product Hunt ↗</a>
-        <a class="btn btn-ghost" href="https://github.com/HILAYTRIVEDI/notchbee" target="_blank" rel="noopener" style="justify-content:flex-start">GitHub ↗</a>
-      </div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:24px">
-      <figure data-reveal style="margin:0;border:2px solid var(--color-text);background:var(--color-bg)">
-        <div aria-hidden="true" style="background:var(--color-text);padding:0 0 28px;display:flex;flex-direction:column;align-items:center">
-          <div style="width:min(78%,360px);background:#000;color:#f3f2f2;border-radius:0 0 22px 22px;padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.35">
-            <div style="display:flex;justify-content:space-between;gap:8px;font-weight:600"><span><span style="display:inline-block;width:8px;height:8px;background:var(--color-accent);margin-right:8px"></span>Claude · my-app</span><span style="opacity:.6">needs approval</span></div>
-            <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#1c1c1c;padding:8px 10px;overflow-wrap:anywhere">$ npm test &amp;&amp; git push</code>
-            <div style="display:flex;gap:8px;font-size:12px;font-weight:600"><span style="background:var(--color-accent);color:#fff;padding:4px 10px">↵ Approve</span><span style="border:1px solid #555;padding:4px 10px">esc Deny</span></div>
-          </div>
-        </div>
-        <figcaption style="padding:10px 12px;font-size:12px;border-top:2px solid var(--color-text);display:flex;justify-content:space-between"><span>Fig. 02 — Approving a command from the notch</span><span>Illustration</span></figcaption>
-      </figure>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--color-text);border-left:2px solid var(--color-divider)">
-        <div data-reveal style="padding:20px;border-right:2px solid var(--color-divider);border-bottom:2px solid var(--color-divider)"><div style="font-size:clamp(40px,4vw,60px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:var(--color-accent)"><span data-count="5">5</span></div><div style="font-size:14px;margin-top:8px">releases shipped in three weeks</div></div>
-        <div data-reveal style="padding:20px;border-right:2px solid var(--color-divider);border-bottom:2px solid var(--color-divider)"><div style="font-size:clamp(40px,4vw,60px);font-weight:800;letter-spacing:-0.04em;line-height:1"><span data-count="3">3</span></div><div style="font-size:14px;margin-top:8px">coding agents: Claude, Codex, Cursor</div></div>
-        <div data-reveal style="padding:20px;border-right:2px solid var(--color-divider);border-bottom:2px solid var(--color-divider)"><div style="font-size:clamp(40px,4vw,60px);font-weight:800;letter-spacing:-0.04em;line-height:1">1 key</div><div style="font-size:14px;margin-top:8px">to approve a shell command</div></div>
-        <div data-reveal style="padding:20px;border-right:2px solid var(--color-divider);border-bottom:2px solid var(--color-divider)"><div style="font-size:clamp(40px,4vw,60px);font-weight:800;letter-spacing:-0.04em;line-height:1">0</div><div style="font-size:14px;margin-top:8px">telemetry: all of it removed</div></div>
+<section class="sec l" id="writing"><div class="in"><div class="head" data-on><div class="glyph" aria-hidden="true"><span><i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i><i style="--i:0;--c:#f4f6ee"></i></span></div><h2>Writing</h2><p><a class="link" href="blog/">All posts</a></p></div><div class="grid" style="--min:300px" id="posts"><p><a class="link" href="blog/">Read the blog</a></p></div></div></section>
+
+<section class="sec" id="about">
+  <div class="in">
+    <div class="head" data-on><div class="glyph" aria-hidden="true"><span><i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i><i style="--i:0;--c:#f4f6ee"></i></span></div><h2>About</h2></div>
+    <div class="about">
+      <div class="slab rise" style="--a:var(--coral);--b:var(--lemon)"><img src="uploads/photo.jpg" alt="Hilay Trivedi" loading="lazy"></div>
+      <div class="txt">
+        <p class="lead rise">I’m a Technical AI Lead and Senior Software Engineer at rtCamp, a WordPress VIP Gold agency, where I lead the internal AI initiative and report to the CTO. I started in full-stack WordPress engineering and moved into AI systems: knowledge retrieval, memory for coding agents, and the permissions, approvals and review steps that let teams trust AI agents.</p>
+        <p class="rise">I’ve worked fully remote since the start of my career, delivering for enterprise publishers, fintech and government clients, and I own discovery, scoping and pricing for enterprise pre-sales. Outside work I build open-source tools like Notchbee, a macOS app for running coding agents from the MacBook notch, build multi-agent systems with LangGraph and GraphRAG, and contribute to WordPress Core.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="work" data-section style="position:relative;border-top:2px solid var(--color-divider)">
-  <div style="position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column">
-    <div style="padding:40px 32px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
-      <h2 style="margin:0;font-size:clamp(44px,6vw,96px);letter-spacing:-0.04em;line-height:0.9"><span style="color:var(--color-accent)">03</span> Selected work</h2>
-      <div style="display:flex;flex-direction:column;gap:8px;min-width:200px">
-        <span style="font-size:14px;font-weight:600">Scroll to move through eight systems</span>
-        <div style="height:2px;background:var(--color-divider)"><div id="prog" style="height:2px;background:var(--color-accent);transform-origin:left;transform:scaleX(0)"></div></div>
-      </div>
-    </div>
-    <div id="track" style="display:flex;align-items:stretch;border-top:2px solid var(--color-text);border-bottom:2px solid var(--color-text);will-change:transform;width:max-content"></div>
-  </div>
-</section>
+<section class="sec l" id="skills"><div class="in"><div class="head" data-on><div class="glyph" aria-hidden="true"><span><i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i><i style="--i:0;--c:#f4f6ee"></i></span></div><h2>Skills</h2></div><ul class="pile" id="skillList"></ul></div></section>
 
-<section id="experience" data-section style="padding:96px 32px 112px">
-  <div data-rule style="height:2px;background:var(--color-text);margin-bottom:24px"></div>
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:48px">
-    <h2 data-reveal style="margin:0;font-size:clamp(44px,6vw,96px);letter-spacing:-0.04em;line-height:0.9"><span style="color:var(--color-accent)">04</span> Experience</h2>
-    <span data-reveal style="font-size:14px;font-weight:600">2020 — Present</span>
-  </div>
-  <div id="expList"></div>
-</section>
+<section class="sec" id="education"><div class="in"><div class="head" data-on><div class="glyph" aria-hidden="true"><span><i style="--i:4;--c:#f7df3e"></i><i style="--i:3;--c:#8fd8ff"></i><i style="--i:2;--c:#0d2f31"></i><i style="--i:1;--c:#ff5b3a"></i><i style="--i:0;--c:#f4f6ee"></i></span></div><h2>Education</h2></div><ul class="edu" id="eduList"></ul></div></section>
 
-<section id="skills" data-section style="padding:96px 32px 112px;background:var(--color-surface)">
-  <div data-rule style="height:2px;background:var(--color-text);margin-bottom:24px"></div>
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:48px">
-    <h2 data-reveal style="margin:0;font-size:clamp(44px,6vw,96px);letter-spacing:-0.04em;line-height:0.9"><span style="color:var(--color-accent)">05</span> Stack</h2>
-    <span data-reveal style="font-size:14px;font-weight:600">Skills</span>
+<section class="contact" id="contact">
+  <div class="in">
+    <h2 class="big">Let’s talk</h2>
+    <a class="mail" href="mailto:hilaytrivedi1224@gmail.com">hilaytrivedi1224@gmail.com</a>
+    <div class="row"><a href="https://linkedin.com/in/hilay-trivedi" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/HILAYTRIVEDI" target="_blank" rel="noopener">GitHub</a><a href="https://profiles.wordpress.org/hilayt24" target="_blank" rel="noopener">WordPress.org</a><a href="https://www.youtube.com/@HilayTrivedi" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/hilaytrivedi.ai/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/TrivediHilay" target="_blank" rel="noopener">X</a><a href="uploads/Hilay_Trivedi_Resume.pdf" target="_blank">Résumé (PDF)</a></div>
   </div>
-  <div id="skillsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));border-top:2px solid var(--color-divider);border-left:2px solid var(--color-divider)"></div>
-</section>
-
-<section id="opensource" data-section style="padding:96px 32px 112px">
-  <div data-rule style="height:2px;background:var(--color-text);margin-bottom:24px"></div>
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:48px">
-    <h2 data-reveal style="margin:0;font-size:clamp(44px,6vw,96px);letter-spacing:-0.04em;line-height:0.9"><span style="color:var(--color-accent)">06</span> Open source</h2>
-    <a data-reveal href="https://profiles.wordpress.org/hilayt24" target="_blank" style="font-size:14px;font-weight:600">profiles.wordpress.org/hilayt24 ↗</a>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:2px solid var(--color-text);border-bottom:2px solid var(--color-divider);margin-bottom:48px">
-    <div data-reveal style="padding:28px 24px 28px 0;border-right:2px solid var(--color-divider)"><div style="font-size:clamp(48px,5vw,72px);font-weight:800;letter-spacing:-0.04em;line-height:1"><span data-count="8">8</span></div><div style="font-size:14px;margin-top:8px">WordPress releases credited, between 5.9 and 7.1</div></div>
-    <div data-reveal style="padding:28px 24px;border-right:2px solid var(--color-divider)"><div style="font-size:clamp(48px,5vw,72px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:var(--color-accent)"><span data-count="18">18</span>+</div><div style="font-size:14px;margin-top:8px">credited contributions: 9 Core, 5 Meta, 4 Gutenberg</div></div>
-    <div data-reveal style="padding:28px 24px;border-right:2px solid var(--color-divider)"><div style="font-size:clamp(48px,5vw,72px);font-weight:800;letter-spacing:-0.04em;line-height:1"><span data-count="3">3</span></div><div style="font-size:14px;margin-top:8px">PRs merged in the official WordPress AI plugin</div></div>
-    <div data-reveal style="padding:28px 24px"><div style="font-size:clamp(48px,5vw,72px);font-weight:800;letter-spacing:-0.04em;line-height:1"><span data-count="7">7</span></div><div style="font-size:14px;margin-top:8px">WordPress.org badges across multiple teams, including AI</div></div>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px">
-    <div data-reveal style="display:flex;flex-direction:column;gap:12px">
-      <h3 style="margin:0;font-size:24px">WordPress Core</h3>
-      <p style="margin:0;font-size:16px;line-height:1.55;text-wrap:pretty">Credited contributor on 8 releases between 5.9 and 7.1, with credit on 9 Core commits (coding standards, date/time, site health, PHP deprecations, admin UX). Part of the initial Core AI team; proposed the Unified AI Management Layer (LLM abstraction for plugins and themes), open as a GitHub proposal.</p>
-    </div>
-    <div data-reveal style="display:flex;flex-direction:column;gap:12px">
-      <h3 style="margin:0;font-size:24px">WordPress AI plugin</h3>
-      <p style="margin:0;font-size:16px;line-height:1.55;text-wrap:pretty">Merged AI usage by plugin, theme or core (<a href="https://github.com/WordPress/ai/pull/1418" target="_blank" rel="noopener">#1418</a>) and monthly token-limit warnings (<a href="https://github.com/WordPress/ai/pull/1419" target="_blank" rel="noopener">#1419</a>), both on the 1.7.0 milestone, plus category filters for abilities (<a href="https://github.com/WordPress/ai/pull/355" target="_blank" rel="noopener">#355</a>). Two follow-ups that block over-limit use are in review.</p>
-    </div>
-    <div data-reveal style="display:flex;flex-direction:column;gap:12px">
-      <h3 style="margin:0;font-size:24px">Gutenberg and Meta</h3>
-      <p style="margin:0;font-size:16px;line-height:1.55;text-wrap:pretty">Color support for Query Total block, margin control for Embed Preview, accessibility and dynamic block fixes; 4 merged Gutenberg PRs and credit on 5 Meta commits. Plugin author: Revision Buster (WP-CLI + admin UI).</p>
-    </div>
-  </div>
-</section>
-
-<section id="teaching" data-section style="padding:96px 32px 112px;border-top:2px solid var(--color-divider);background:var(--color-surface)">
-  <div data-rule style="height:2px;background:var(--color-text);margin-bottom:24px"></div>
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:48px">
-    <h2 data-reveal style="margin:0;font-size:clamp(44px,6vw,96px);letter-spacing:-0.04em;line-height:0.9"><span style="color:var(--color-accent)">07</span> Teaching</h2>
-    <span data-reveal style="font-size:14px;font-weight:600">Building AI in the open</span>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:2px solid var(--color-divider);border-left:2px solid var(--color-divider)">
-    <article data-reveal style="padding:24px;border-right:2px solid var(--color-divider);border-bottom:2px solid var(--color-divider);display:flex;flex-direction:column;gap:14px">
-      <span style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent-700)">Code · Oct 2026</span>
-      <h3 style="margin:0;font-size:24px;line-height:1.15">Agent harness from scratch</h3>
-      <p style="margin:0;font-size:16px;line-height:1.55;text-wrap:pretty">A coding agent built in Python in six steps, with no agent framework: agent loop, tools, streaming, permissions, memory and context compaction. Each step is its own branch.</p>
-      <div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-ghost" href="https://github.com/HILAYTRIVEDI/harness-demo" target="_blank" rel="noopener" style="justify-content:flex-start">GitHub ↗</a><a class="btn btn-ghost" href="blog/post.html?p=build-an-ai-agent-harness-in-python" style="justify-content:flex-start">Read the post →</a></div>
-    </article>
-    <article data-reveal style="padding:24px;border-right:2px solid var(--color-divider);border-bottom:2px solid var(--color-divider);display:flex;flex-direction:column;gap:14px">
-      <span style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent-700)">Video · Since Oct 2026</span>
-      <h3 style="margin:0;font-size:24px;line-height:1.15">AI channel</h3>
-      <p style="margin:0;font-size:16px;line-height:1.55;text-wrap:pretty">I explain how AI systems work and how to build them, on YouTube and Instagram.</p>
-      <div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-ghost" href="https://www.youtube.com/@HilayTrivedi" target="_blank" rel="noopener" style="justify-content:flex-start">YouTube ↗</a><a class="btn btn-ghost" href="https://www.instagram.com/hilaytrivedi.ai/" target="_blank" rel="noopener" style="justify-content:flex-start">Instagram ↗</a></div>
-    </article>
-    <article data-reveal style="padding:24px;border-right:2px solid var(--color-divider);border-bottom:2px solid var(--color-divider);display:flex;flex-direction:column;gap:14px">
-      <span style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent-700)">Behind the scenes</span>
-      <h3 style="margin:0;font-size:24px;line-height:1.15">Studio</h3>
-      <p style="margin:0;font-size:16px;line-height:1.55;text-wrap:pretty">My own Claude Code pipeline for the channel. It takes a video from research and script to motion graphics and final render. I approve each key stage, and results after posting feed back into its rules.</p>
-      <div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap"></div>
-    </article>
-    <article data-reveal style="padding:24px;border-right:2px solid var(--color-divider);border-bottom:2px solid var(--color-divider);display:flex;flex-direction:column;gap:14px">
-      <span style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-accent-700)">Game · Nov 2026</span>
-      <h3 style="margin:0;font-size:24px;line-height:1.15">Thirty Days</h3>
-      <p style="margin:0;font-size:16px;line-height:1.55;text-wrap:pretty">An unofficial 3D browser game about NVIDIA’s history, built with Claude and three.js. Plays on desktop and phone.</p>
-      <div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-ghost" href="https://hilaytrivedi.github.io/thirty-days/" target="_blank" rel="noopener" style="justify-content:flex-start">Play ↗</a><a class="btn btn-ghost" href="https://github.com/HILAYTRIVEDI/thirty-days" target="_blank" rel="noopener" style="justify-content:flex-start">GitHub ↗</a></div>
-    </article>
-  </div>
-</section>
-
-<section id="education" data-section style="padding:96px 32px 112px;border-top:2px solid var(--color-divider)">
-  <div data-rule style="height:2px;background:var(--color-text);margin-bottom:24px"></div>
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:48px">
-    <h2 data-reveal style="margin:0;font-size:clamp(44px,6vw,96px);letter-spacing:-0.04em;line-height:0.9"><span style="color:var(--color-accent)">08</span> Education</h2>
-  </div>
-  <div id="eduList"></div>
-</section>
-
-<section id="contact" data-section style="background:var(--color-accent);color:var(--color-text);padding:96px 32px 40px">
-  <div style="height:2px;background:var(--color-text);margin-bottom:24px"></div>
-  <h2 data-reveal style="margin:0 0 56px;font-size:clamp(44px,6vw,96px);letter-spacing:-0.04em;line-height:0.9"><span style="color:var(--color-text)">09</span> Contact</h2>
-  <a data-reveal href="mailto:hilaytrivedi1224@gmail.com" style="display:block;font-size:clamp(32px,6.4vw,112px);font-weight:800;letter-spacing:-0.045em;line-height:0.95;color:var(--color-text);overflow-wrap:anywhere;margin-bottom:64px">hilaytrivedi1224@gmail.com</a>
-  <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));border-top:2px solid var(--color-text)">
-    <a href="https://linkedin.com/in/hilay-trivedi" target="_blank" style="padding:20px 20px 20px 0;border-right:2px solid var(--color-text);font-weight:600;color:var(--color-text);display:flex;justify-content:space-between">LinkedIn <span>↗</span></a>
-    <a href="https://github.com/HILAYTRIVEDI" target="_blank" style="padding:20px;border-right:2px solid var(--color-text);font-weight:600;color:var(--color-text);display:flex;justify-content:space-between">GitHub <span>↗</span></a>
-    <a href="https://profiles.wordpress.org/hilayt24" target="_blank" style="padding:20px;border-right:2px solid var(--color-text);font-weight:600;color:var(--color-text);display:flex;justify-content:space-between">WordPress.org <span>↗</span></a>
-    <a href="https://www.youtube.com/@HilayTrivedi" target="_blank" rel="noopener" style="padding:20px;border-right:2px solid var(--color-text);font-weight:600;color:var(--color-text);display:flex;justify-content:space-between">YouTube <span>↗</span></a>
-    <a href="https://www.instagram.com/hilaytrivedi.ai/" target="_blank" rel="noopener" style="padding:20px;border-right:2px solid var(--color-text);font-weight:600;color:var(--color-text);display:flex;justify-content:space-between">Instagram <span>↗</span></a>
-    <a href="https://x.com/TrivediHilay" target="_blank" rel="noopener" style="padding:20px;border-right:2px solid var(--color-text);font-weight:600;color:var(--color-text);display:flex;justify-content:space-between">X <span>↗</span></a>
-    <a href="uploads/Hilay_Trivedi_Resume.pdf" target="_blank" style="padding:20px;font-weight:600;color:var(--color-text);display:flex;justify-content:space-between">Résumé (PDF) <span>↓</span></a>
-  </div>
-  <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:96px;padding-top:16px;border-top:2px solid var(--color-text);font-size:13px">
-    <span>© 2026 Hilay Trivedi</span><span>Ahmedabad, India (Remote, worldwide)</span>
-  </div>
+  <canvas id="field" aria-hidden="true"></canvas>
 </section>
 </main>
-
-<div style="position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;background:var(--color-bg);border:2px solid var(--color-text);font-size:12px;font-weight:600">
-  <span style="padding:8px 12px;border-right:2px solid var(--color-text)">Layout</span>
-  <button id="swA" style="border:0;padding:8px 12px;font:inherit;cursor:pointer">A · Index</button>
-  <button id="swB" style="border:0;border-left:2px solid var(--color-text);padding:8px 12px;font:inherit;cursor:pointer">B · Poster</button>
-</div>
-
-<div id="ring" style="position:fixed;left:-18px;top:-18px;width:36px;height:36px;border:2px solid var(--color-accent);box-sizing:border-box;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s, width .25s, height .25s, left .25s, top .25s"></div>
-<div id="dot" style="position:fixed;left:-4px;top:-4px;width:8px;height:8px;background:var(--color-text);pointer-events:none;z-index:10000;opacity:0"></div>
-</div>
+<footer class="foot-line"><span>© 2026 Hilay Trivedi</span><span>Ahmedabad, India (Remote, worldwide)</span></footer>
 <script src="main.js"></script>
+<script src="assets/hero.min.js" defer></script>
 </body>
 </html>

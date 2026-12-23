@@ -1,0 +1,6 @@
+{
+  "name": "hero",
+  "private": true,
+  "description": "Source of the 3D hero. Run build.sh after changing hero.js.",
+  "devDependencies": { "esbuild": "^0.25.0", "three": "0.186.1" }
+}

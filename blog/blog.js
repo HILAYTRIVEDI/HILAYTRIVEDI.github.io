@@ -28,7 +28,7 @@ const BLOCKS = {
   h3: (b) => `<h3>${inline(b.text)}</h3>`,
   list: (b) => { const t = b.ordered ? 'ol' : 'ul'; return `<${t}>${b.items.map((it) => `<li>${inline(it)}</li>`).join('')}</${t}>`; },
   code: (b) => `<pre${b.lang ? ` data-lang="${esc(b.lang)}"` : ''}><code>${esc(b.code)}</code></pre>`,
-  quote: (b) => `<blockquote><p style="margin:0">${inline(b.text)}</p>${b.cite ? `<footer>— ${inline(b.cite)}</footer>` : ''}</blockquote>`,
+  quote: (b) => `<blockquote><p style="margin:0">${inline(b.text)}</p>${b.cite ? `<footer>${inline(b.cite)}</footer>` : ''}</blockquote>`,
   callout: (b) => `<div class="callout">${inline(b.text)}</div>`,
   image: (b) => `<figure><img src="${esc(safeUrl(b.src))}" alt="${esc(b.alt)}" loading="lazy">${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`,
   hr: () => '<hr>'
@@ -57,8 +57,8 @@ async function initIndex() {
       (!term || (p.title + ' ' + p.summary + ' ' + p.tags.join(' ')).toLowerCase().includes(term)));
     chips.innerHTML = ['', ...tags].map((t) => `<button class="b-chip" data-tag="${esc(t)}" aria-pressed="${t === tag}">${t ? esc(t) : 'All'}</button>`).join('');
     count.textContent = `${shown.length} of ${posts.length} post${posts.length === 1 ? '' : 's'}`;
-    list.innerHTML = shown.length ? shown.map((p) => `<li class="b-card"><a href="post.html?p=${encodeURIComponent(p.slug)}">
-      <div class="b-card-top"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time><span>${p.readingMinutes} min read</span></div>
+    list.innerHTML = shown.length ? shown.map((p) => `<li class="b-card"><a class="slab" href="post.html?p=${encodeURIComponent(p.slug)}">
+      <span class="face"></span><div class="b-card-top"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time><span>${p.readingMinutes} min read</span></div>
       <h2>${esc(p.title)}</h2><p>${inline(p.summary.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1'))}</p>
       <div class="b-tags">${p.draft ? '<span class="tag b-draft">Draft</span>' : ''}${p.tags.map((t) => `<span class="tag tag-neutral">${esc(t)}</span>`).join('')}</div>
     </a></li>`).join('') : `<li class="b-empty" style="grid-column:1/-1">${posts.length ? 'No posts match.' : 'No posts yet. Check back soon.'}</li>`;
@@ -75,7 +75,7 @@ async function initIndex() {
 async function initPost() {
   const s = new URLSearchParams(location.search).get('p') || '';
   const art = $('post');
-  const fail = (msg) => { document.title = 'Post not found · Hilay Trivedi'; art.innerHTML = `<div class="b-empty">${esc(msg)} <a href="./">Back to all posts →</a></div>`; };
+  const fail = (msg) => { document.title = 'Post not found · Hilay Trivedi'; art.innerHTML = `<div class="b-empty">${esc(msg)} <a href="./">Back to all posts</a></div>`; };
   if (!SLUG_RE.test(s)) return fail('No such post.');
   let post, manifest = { posts: [] };
   try { [post, manifest] = await Promise.all([getJSON(`posts/${s}.json`), getJSON('index.json').catch(() => ({ posts: [] }))]); }
@@ -98,7 +98,7 @@ async function initPost() {
   if (i !== -1 && list.length > 1) {
     const newer = list[i - 1], older = list[i + 1];
     const link = (p, lbl) => p ? `<a href="post.html?p=${encodeURIComponent(p.slug)}"><span>${lbl}</span><strong>${esc(p.title)}</strong></a>` : '<span></span>';
-    art.querySelector('.p-main').insertAdjacentHTML('beforeend', `<nav class="p-pager" aria-label="More posts">${link(older, '← Older')}${link(newer, 'Newer →')}</nav>`);
+    art.querySelector('.p-main').insertAdjacentHTML('beforeend', `<nav class="p-pager" aria-label="More posts">${link(older, 'Older')}${link(newer, 'Newer')}</nav>`);
   }
 }
 
